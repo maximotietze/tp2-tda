@@ -1,0 +1,289 @@
+{
+  "inicio_utc": "2026-11-24T00:46:39.155656+00:00",
+  "python": "3.14.10 (main, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
+  "plataforma": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "procesador": "",
+  "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+  "parametros": {
+    "ejercicio4": true,
+    "tamanos": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      36,
+      48,
+      72
+    ],
+    "max_exponenciales": 20,
+    "instancias": 2,
+    "mediciones": 3,
+    "semillas_random": 5,
+    "ks": [
+      2
+    ],
+    "epsilons": [
+      "1/5"
+    ],
+    "reinicios": [
+      100
+    ],
+    "salida": "/home/facu/Documents/fiuba/materias/tda/tp2/resultados/ejercicio4",
+    "datos": "/home/facu/Documents/fiuba/materias/tda/tp2/datos/ejercicio4"
+  },
+  "protocolo": "Una llamada de calentamiento por configuración/semilla; perf_counter_ns; mediciones completas, incluyendo reconstrucción y preprocesamiento, sin E/S ni cotas; ejecución secuencial.",
+  "datasets_sha256": {
+    "independiente_n8_s2826.txt": "e3f8ad2c64e21f267b9dd1f61bc36070eda7dfd0aeada4f36be38ed996d997d7",
+    "independiente_n8_s2827.txt": "d60445732bfaccf5c3b52e1194d5bcd79f5a1406468cc7abd24158fca5041a9f",
+    "correlacionada_n8_s102826.txt": "be984b7c6a215a6c09abef10b296afbcfeabc0d78989f2e4bac65afec11d8f89",
+    "correlacionada_n8_s102827.txt": "3a00a0c8e4d23c1145424ae759e91d31635815d14638b8edacee043d6fdc8a4a",
+    "subconjunto_n8_s202826.txt": "f6b22c4b68f74094513b017340596de142fed32b4d3eb6123b35d868667dd4a1",
+    "subconjunto_n8_s202827.txt": "bf319532c2096a7050be90f27828035ee9add8160c7e1aa6b1cbd7f48697255b",
+    "independiente_n12_s3226.txt": "c92d72a2a3829f97aab17ad72efe85248d6f15f7088eef5bbefbd9d72c6109f2",
+    "independiente_n12_s3227.txt": "b65c8f093270714fdc5237d6e69c30b3ae1107701f23074c47470d0fd57e68d7",
+    "correlacionada_n12_s103226.txt": "6a6600d7694967f5c02bf2e162cfc83af7388e05476ded1fac3d6ec0149ed81c",
+    "correlacionada_n12_s103227.txt": "0403a9240d9e044b915f977db21e32ac30dc08fcabe536ca4d04032bf193b03a",
+    "subconjunto_n12_s203226.txt": "527f2fd38fba04a466044a2eac0a8a5c9bcabae49590763b0eff7a2187b25ec9",
+    "subconjunto_n12_s203227.txt": "280c5938b098ccf695d0aeb53c258f8b0775bf1ae78f326f7f1f91ec2bd3272d",
+    "independiente_n16_s3626.txt": "7cb08a7f3d150d37b51793996cede99200e802788ecf58b72aca5707c4b0e5c5",
+    "independiente_n16_s3627.txt": "21c2853aee745a99479bf626c9b82f719fa2f157b8869f0098e213b0661cc440",
+    "correlacionada_n16_s103626.txt": "12f70b727623e2cf61a01e59596fcc69ef1435aa920f0d08dc7fcc810141d2b0",
+    "correlacionada_n16_s103627.txt": "4de3daf5851fbbd49aa947838d0b82a3d7f333cb9e12e3a90f7082205a4e9df1",
+    "subconjunto_n16_s203626.txt": "9dc5c2a5806b2f211dbaac36eed5c7e2c3ae081606458ea244a8655af6278fe0",
+    "subconjunto_n16_s203627.txt": "773284875456f182b99999062db154096bc6b00bec2d61d6acf5d6fe4e84c029",
+    "independiente_n20_s4026.txt": "07bb4fac9758e4ea755d89b9a85ef65d5589ade27242f52fc5f98f00e2900ee6",
+    "independiente_n20_s4027.txt": "13b0afc205ba04226568b9e7c852a0528a02cb34aa2a7007a79035f7d6b7709e",
+    "correlacionada_n20_s104026.txt": "e4f5bb70312e12f1f50ecc9c4119645efdd91bc85370c40d7d94701bcc2a9fca",
+    "correlacionada_n20_s104027.txt": "3d906206beb8810a5cf26eee0926e7055043c4369abffad0fcf9cfb3f3d3c3b8",
+    "subconjunto_n20_s204026.txt": "420f7dc2efbb3d955d6da9164b1595856e26478376caddea30fa5b926fde60b0",
+    "subconjunto_n20_s204027.txt": "6c02ebf6fddef6752253ab5e719d1e6bb75c00c4f9fdefdb2b4ab9136c1bf341",
+    "independiente_n24_s4426.txt": "464fbeaa4911cb15df3d8b7d665a24cbd83760b7d07364f192aa39d8d7eb458d",
+    "independiente_n24_s4427.txt": "3c5c0405f28a5f72adb35cb23fea48cca6fbf291ddcf5e8b39414d80f933da0e",
+    "correlacionada_n24_s104426.txt": "f1cafa9c4eaff8d3eef7d71fc7547d07505b93647b0f93282708a51c74ab4dd4",
+    "correlacionada_n24_s104427.txt": "7638bfb05f1b0feaa1eb77db572978c1bdffad6de523953ee9a4aa82b36c1e6c",
+    "subconjunto_n24_s204426.txt": "85b4d41ddaa1671e4e7f763122c0151f85cf447470d640f3904fde1b9eedbcb1",
+    "subconjunto_n24_s204427.txt": "d39bf9461a96ca50b9a94c14af4d3971c57e65f925508000398a7264a54a5f22",
+    "independiente_n36_s5626.txt": "bd22c5bf2c03801c3fc3d4679800e25c029821e702a296699a9ebda7b9121407",
+    "independiente_n36_s5627.txt": "8cacc15e6690e3518d887b70965f5a5e5ca9cdd49bf7b5ad29cfe6f85da0606e",
+    "correlacionada_n36_s105626.txt": "ba26cdbc686d65f004c8b188dbf6468fc794014aa46b2e002403a28e460800d2",
+    "correlacionada_n36_s105627.txt": "4d61a981c5595d6fb5b3416b1fae59f7feb5a7db82aaae4dba6dd5810c16795d",
+    "subconjunto_n36_s205626.txt": "1f274d33bd60221ad42e5c38db4af1b68cf8fa384d76ed19441dd17bd459d835",
+    "subconjunto_n36_s205627.txt": "988314e96390f35a4b06cfbb397e32d0f52fdda3b8f30a978c6d3022ac0722d9",
+    "independiente_n48_s6826.txt": "595d66982176f895f83c51d2163b326b2c33359076ce3fea25a63c247e541465",
+    "independiente_n48_s6827.txt": "d07d624ec51ccacf7c913c5b21c8636aeac75fe71c8b78ee984a3d0e9fd821b0",
+    "correlacionada_n48_s106826.txt": "1aa8b5cb6d1dd2677094b58201d2f5a27bb13b0e5af3c2df9c970f85ae058483",
+    "correlacionada_n48_s106827.txt": "c50f074524a0d6f70af06e73b4c8f0f67f1040fff0f9d9a6314678b7b772af64",
+    "subconjunto_n48_s206826.txt": "1b25ed2cbcdc08a9162ac25978e73832f4ac3218ea4a03afc3dc1c58fa980145",
+    "subconjunto_n48_s206827.txt": "3fba394496e1654cb63c1118d8579f1cbb22a0aac7ee1723d02f551631268a22",
+    "independiente_n72_s9226.txt": "bd6e1d580cf061e636b5a594ed296ad955e2f8c987f0362362a31557b043a64c",
+    "independiente_n72_s9227.txt": "490851185110b4f196425b1b8a015ac436530cc75ccb871ce65b3c52f6765957",
+    "correlacionada_n72_s109226.txt": "6bfef1d08080a1fcc18aab343dde7df33cb28a265e2961523249e0706f72ea5c",
+    "correlacionada_n72_s109227.txt": "30a9c07df98c46cde162e99d993e18dc83650320244d72b7e4987ae7d120b391",
+    "subconjunto_n72_s209226.txt": "fd5a4bfda62e6afeb364fbd667a5436071fc0e01f3fd1ccf573785dfe1cfd001",
+    "subconjunto_n72_s209227.txt": "6d3d2a14a7bebd121d9ff0d79ea70aa5354f5ecfd89128bbb5f49c8332cb6c0e"
+  },
+  "omisiones": [
+    {
+      "instancia": "independiente_n24_s4426.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n24_s4427.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n24_s104426.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n24_s104427.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n24_s204426.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n24_s204427.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n36_s5626.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n36_s5627.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n36_s105626.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n36_s105627.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n36_s205626.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n36_s205627.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n48_s6826.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n48_s6827.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n48_s106826.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n48_s106827.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n48_s206826.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n48_s206827.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n72_s9226.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "independiente_n72_s9227.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n72_s109226.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "correlacionada_n72_s109227.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n72_s209226.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    },
+    {
+      "instancia": "subconjunto_n72_s209227.txt",
+      "algoritmos": [
+        "fb",
+        "bt"
+      ],
+      "motivo": "n>20; límite preventivo, no timeout medido"
+    }
+  ],
+  "pulp": "3.3.2",
+  "solver": {
+    "nombre": "CBC",
+    "threads": 1,
+    "ruta": "/home/facu/Documents/fiuba/materias/tda/tp2/.venv/lib64/python3.14/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc",
+    "version": "Welcome to the CBC MILP Solver \nVersion: 2.10.3 \nBuild Date: Dec 15 2019 \n\ncommand line - /home/facu/Documents/fiuba/materias/tda/tp2/.venv/lib64/python3.14/site-packages/pulp/apis/../solverdir/cbc/linux/i64/cbc -stop (default strategy 1)\nTotal time (CPU seconds):       0.00   (Wallclock seconds):       0.00\n\n"
+  },
+  "fin_utc": "2026-11-24T00:47:03.276858+00:00",
+  "cantidad_mediciones": 1584
+}
