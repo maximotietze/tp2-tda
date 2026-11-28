@@ -1,0 +1,57 @@
+En los 30 datasets, el greedy alcanzó el óptimo en 4 casos;
+Sahni con $k=1$ lo hizo en 16, y con $k=2$ en 24. Las calidades medias
+fueron aproximadamente $0.97972$, $0.99541$ y $0.99835$, respectivamente.
+Por lo tanto, la enumeración mejoró la calidad en esta muestra, aunque
+no aseguró optimalidad con los valores de $k$ ensayados.
+
+El escalado con $\varepsilon=1/2$ y $1/5$ alcanzó el óptimo en 29
+instancias; con $\varepsilon=1/10$, en las 30. Esto no convierte al
+esquema en exacto: es un resultado de estos datasets. Las medianas
+temporales globales fueron $3.0447$, $7.5765$ y $15.3934$ ms, respectivamente,
+frente a $2.2657$ ms de la PD por capacidad. Para estos rangos, la precisión
+adicional implicó un costo relevante.
+
+Entre las 150 combinaciones de instancia y semilla de cada configuración
+aleatoria, $R=10$ alcanzó el óptimo en 59 y $R=100$ en 75. Las calidades
+medias fueron $0.99166$ y $0.99329$, con mínimos $0.92162$ y $0.96715$.
+El aumento de reinicios mejoró tanto la media como el mínimo observado,
+pero multiplicó la mediana temporal global de $0.1179$ a $0.8554$ ms.
+
+Los ajustes alcanzaron $R^2$ entre $0.9637$ y $0.9993$, con el menor
+valor para el randomizado de 10 reinicios. Son consistentes con los
+modelos dentro del rango medido, pero cinco tamaños no prueban una ley
+asintótica. Si se regeneran los experimentos, deben revisarse estas
+cifras junto con las tablas generadas automáticamente.
+
+Los ajustes deben interpretarse dentro del rango medido. La complejidad
+asintótica describe una cota de crecimiento, no el tiempo exacto de todas
+las instancias. Al fijar $k$, Sahni mantiene un grado polinomial, pero
+aumentarlo incrementa rápidamente la cantidad de combinaciones.
+En el escalado, reducir épsilon aumenta la precisión garantizada y
+la cantidad de estados; no exige que cada instancia mejore estrictamente.
+
+La PD por capacidad se beneficia del rango moderado de pesos de estos
+datasets. Por ello puede resultar más rápida que un esquema de aproximación
+que no depende de $W$ en su cantidad de estados. No sería correcto extrapolar
+esta comparación a pesos y capacidades de magnitud mucho mayor.
+
+El randomizado incluye el costo del greedy y de los reinicios.
+Un número mayor de reinicios mantiene o mejora el beneficio para una misma
+semilla, pero puede dedicar tiempo sin mejorar una solución que ya es óptima.
+Los resultados por semilla, su rango y desvío poblacional se guardan en
+\texttt{resultados/dispersion\_randomizado.csv}; una dispersión nula en un
+caso no demuestra que el método sea determinista en todas las instancias.
+
+Las cotas permiten separar dos situaciones: si el beneficio alcanza MT,
+se certifica optimalidad sin necesitar una nueva búsqueda exacta; si no
+la alcanza, la brecha es una cota sobre la pérdida, no una medición de la
+pérdida real. En estos experimentos, disponer de la PD permite calcular
+además la pérdida real. LP puede ser fraccionaria y MT aprovecha también
+la integralidad de los beneficios.
+
+Las familias generadas pueden favorecer al greedy y no incluyen todos
+los casos adversarios. Las bandas de calidad y los mínimos de la tabla
+son esenciales: una media cercana a uno no equivale a una garantía de
+optimalidad. La sección siguiente amplía la comparación a los ocho
+algoritmos requeridos por el ejercicio 4, con parámetros fijos y nuevas
+mediciones en rangos comunes.

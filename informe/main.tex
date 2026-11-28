@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,float}
+\usepackage{xcolor,listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Teoría de Algoritmos}
+\rhead{Trabajo Práctico 2}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.5em}
+\lstset{basicstyle=\ttfamily\small,frame=single,breaklines=true,
+  columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\ALG}{\operatorname{ALG}}
+\newcommand{\figtiempo}[2]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=\linewidth]{generado/#1}
+    \caption{#2}
+  \end{figure}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\Large Universidad de Buenos Aires\\Facultad de Ingeniería\par}
+\vspace{1.5cm}
+{\Large Teoría de Algoritmos -- TB024\\Curso Echevarría\par}
+\vspace{1.5cm}
+{\Huge\bfseries Trabajo Práctico 2\par}
+\vspace{0.5cm}
+{\Large Mochila: aproximación y aleatoriedad\\Ejercicios 1, 2, 3 y 4\par}
+\vspace{1.5cm}
+\begin{tabular}{lr}
+Luisana Morena Agrenci & 111801\\
+Facundo Beloqui & 112570\\
+Máximo Tietze & 114228\\
+Sebastian Maximiliano Velarde & 113749
+\end{tabular}
+\vfill
+Segundo cuatrimestre de 2026\\[0.5cm]
+\textbf{Versión para revisión del grupo.}\\
+Incluye la comparación de ocho algoritmos del ejercicio 4.
+La sección de uso de IA debe completarse manualmente.
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Problema, supuestos y organización}
+Para $n$ objetos de pesos $w_i$ y beneficios $p_i$, resolvemos
+\[
+ \max\sum_{i=1}^n p_ix_i,\qquad
+ \sum_{i=1}^n w_ix_i\le W,\qquad x_i\in\{0,1\}.
+\]
+Se admiten pesos enteros estrictamente positivos, beneficios enteros no
+negativos y capacidad entera no negativa. Cada posición identifica un objeto:
+dos pares iguales son objetos distintos y se pueden seleccionar ambos.
+Las funciones devuelven índices base cero, peso y beneficio original.
+No alteran la entrada. Se usa Python 3; únicamente los gráficos requieren
+NumPy y Matplotlib.
+
+Los métodos aproximados y las cotas descartan objetos con $w_i>W$ o $p_i=0$.
+Esto no altera el óptimo y es esencial para que el beneficio máximo restante
+sea una cota inferior del óptimo en el esquema de escalado. Denotamos por
+$m\le n$ la cantidad de objetos restantes. Si $m=0$, se devuelve el conjunto
+vacío. La PD tradicional conserva las $n$ posiciones para seguir la recurrencia
+del TP1. Pesos cero, negativos, beneficios negativos y entradas fraccionarias
+se rechazan explícitamente.
+
+\begin{itemize}
+ \item \texttt{mochila.py}: algoritmos y cotas.
+ \item \texttt{resolver.py}: interfaz de ejecución.
+ \item \texttt{experimentos.py}: generación y medición.
+ \item \texttt{graficar.py}: análisis y gráficos.
+\end{itemize}
+Las versiones de referencia de greedy y
+PD reproducen los criterios de \path{tp1/greedy.py} y
+\path{tp1/prog_dinamica_trad.py}, pero son autónomas y permiten identificar
+objetos repetidos. No se modificó el TP1.
+
+\section{Referencias exacta y greedy}
+\subsection{Programación dinámica por capacidad}
+Se utiliza la PD tradicional del ejercicio 3A del TP1:
+\[
+ D[i,c]=
+ \begin{cases}
+ D[i-1,c],&w_i>c,\\
+ \max\{D[i-1,c],D[i-1,c-w_i]+p_i\},&w_i\le c.
+ \end{cases}
+\]
+La base es $D[0,c]=0$. La respuesta es $D[n,W]$ y se reconstruye
+recorriendo las filas de atrás hacia adelante: si cambia el beneficio,
+se toma el objeto. La tabla utiliza $O(n(W+1))$ tiempo y espacio; es
+pseudopolinomial por su dependencia de la magnitud de $W$.
+\begin{lstlisting}
+PD_CAPACIDAD(objetos, W):
+    D[0, 0..W] = 0
+    para i = 1..n:
+        copiar D[i-1] en D[i]
+        para c = w[i]..W:
+            D[i,c] = max(D[i-1,c], D[i-1,c-w[i]] + p[i])
+    reconstruir desde (n,W), comparando filas consecutivas
+\end{lstlisting}
+
+\subsection{Greedy con elemento crítico}
+Se ordena por $p_i/w_i$ decreciente y se carga cada objeto que entra,
+continuando después de los rechazos. Se registra el primer objeto factible
+individualmente que no entra (crítico), y se devuelve la mejor alternativa
+entre el conjunto cargado y ese objeto solo. Es la variante implementada en
+el TP1, no simplemente el prefijo anterior al crítico.
+\begin{lstlisting}
+GREEDY(objetos, W):
+    ordenar objetos factibles por beneficio/peso decreciente
+    S = vacio; peso = 0; critico = ninguno
+    para i en orden:
+        si peso + w[i] <= W: agregar i a S; peso += w[i]
+        si no, y critico es ninguno: critico = i
+    devolver el mejor entre S y {critico}, si existe
+\end{lstlisting}
+La comparación de densidades usa productos cruzados enteros para evitar
+pérdida de precisión. Los empates mantienen el orden original.
+El costo es $O(n\log n)$ tiempo y $O(n)$ espacio auxiliar. La garantía
+$\ALG\ge\OPT/2$ proviene de que la relajación fraccionaria está acotada por
+el beneficio del prefijo más el del crítico, y el greedy completo no vale
+menos que el prefijo.
+
+\section{Ejercicio 1: esquema de Sahni}
+\subsection{Diseño y estructuras}
+Se sigue la enumeración de las diapositivas de aproximación I, pp.~41--42.
+Se fija $k\ge0$, se ordenan los objetos por densidad y se enumeran
+\emph{todos} los subconjuntos de hasta $k$ elementos. Cada subconjunto $M$
+factible se fuerza en la mochila y se completa con greedy, recorriendo
+todos los objetos restantes. Se conserva la solución de mayor beneficio
+\emph{total}, incluido el de $M$.
+
+Se usa una lista de índices ordenados, un generador de combinaciones
+(no se almacenan todas), un conjunto de índices forzados para consultar
+pertenencia y listas para las soluciones actual y mejor.
+\begin{lstlisting}
+SAHNI(objetos, W, k):
+    L = indices factibles ordenados por densidad
+    mejor = vacio
+    para t = 0..min(k, longitud(L)):
+        para M en combinaciones(L, t):
+            peso = suma de pesos de M
+            si peso > W: continuar
+            S = copia(M); forzados = conjunto(M)
+            para i en L:
+                si i no esta en forzados y peso + w[i] <= W:
+                    agregar i a S; peso += w[i]
+            si beneficio(S) > beneficio(mejor): mejor = S
+    devolver mejor
+\end{lstlisting}
+La garantía presentada en clase es
+$\ALG\ge \frac{k}{k+1}\OPT$ para $k\ge1$. No es exacto por
+definición: se hace exacto si se enumeran todos los subconjuntos ($k\ge m$).
+Para $k=0$ se obtiene el greedy básico, sin comparación con el crítico.
+La garantía no debe confundirse con el desempeño empírico.
+
+\subsection{Seguimiento}
+Se utiliza \texttt{datos/ejemplo.txt}, con $W=4$:
+\[
+ A=(3,5),\quad B=(2,3),\quad C=(2,3),\quad
+ D=(5,1),\quad E=(6,1).
+\]
+Los dos últimos objetos se descartan. El orden es $A,B,C$.
+\begin{center}
+\begin{tabular}{llll}\toprule
+$M$ & Inicio & Completar & Beneficio\\\midrule
+$\varnothing$ & Peso 0 & Entra $A$; no entran $B,C$ & 5\\
+$\{A\}$ & Peso 3 & No entra ninguno más & 5\\
+$\{B\}$ & Peso 2 & No entra $A$; entra $C$ & 6\\
+$\{C\}$ & Peso 2 & No entra $A$; entra $B$ & 6\\\bottomrule
+\end{tabular}
+\end{center}
+Con $k=1$ ya se encuentra el óptimo $\{B,C\}$. Con $k=2$ se evalúa
+además $\{B,C\}$ directamente; los pares que contienen $A$ no son factibles.
+El greedy de referencia devuelve solamente $A$, con beneficio 5.
+
+\subsection{Complejidad}
+Hay $\sum_{j=0}^{\min(k,m)}\binom{m}{j}$ combinaciones y cada una cuesta
+$O(m)$, incluyendo construir y evaluar la solución. Por lo tanto:
+\[
+ O\left(n+m\log m+
+ m\sum_{j=0}^{\min(k,m)}\binom{m}{j}\right).
+\]
+Para $k\ge1$ fijo esto es $O(n^{k+1})$; para $k=0$ domina el ordenamiento.
+No es polinomial si $k$ forma parte de la entrada sin fijarlo.
+El espacio auxiliar es $O(n)$: la enumeración es perezosa y sólo se conserva
+una combinación a la vez.
+
+\subsection{Cotas superiores}
+La relajación lineal admite fracciones de objetos. Si el prefijo anterior
+al crítico $s$ tiene beneficio $P$ y deja capacidad $\bar c$,
+\[
+ U_{\rm LP}=P+\bar c\,p_s/w_s.
+\]
+No se resuelve un modelo mediante un solver externo: para una sola restricción,
+el greedy fraccionario da exactamente el óptimo lineal.
+Se usa \texttt{Fraction} para conservar la cota sin errores numéricos.
+
+La fórmula de Martello--Toth de clase (p.~40) divide los casos de excluir e
+incluir el crítico:
+\[
+ U_0=P+\left\lfloor\bar c\,\frac{p_{s+1}}{w_{s+1}}\right\rfloor,\qquad
+ U_1=P+\left\lfloor p_s-(w_s-\bar c)\frac{p_{s-1}}{w_{s-1}}\right\rfloor,
+ \qquad U_{\rm MT}=\max(U_0,U_1).
+\]
+Al excluirlo, se relaja el resto con la densidad del siguiente objeto.
+Al incluirlo, hay que retirar al menos $w_s-\bar c$ del prefijo;
+usar la menor densidad de ese prefijo da una pérdida mínima y por tanto
+una cota superior. Los pisos son válidos porque los beneficios son enteros.
+
+Si entran todos los objetos, ambas cotas son la suma de beneficios.
+Si el crítico es el último, $U_0=P$. No puede ser el primero después del
+preprocesamiento, pues todos los objetos restantes cumplen $w_i\le W$.
+Para el ejemplo, $P=5$, $\bar c=1$ y $s=B$:
+\[
+ U_{\rm LP}=6.5,\quad U_0=5+\lfloor 1.5\rfloor=6,\quad
+ U_1=5+\lfloor3-5/3\rfloor=6.
+\]
+Así, $\ALG=6=\OPT=U_{\rm MT}\le U_{\rm LP}=6.5$.
+Calcular las dos cotas cuesta $O(n\log n)$ tiempo y $O(n)$ espacio.
+
+\section{Ejercicio 2: aproximación por escalado}
+\subsection{Diseño}
+Se sigue el redondeo \emph{hacia arriba} de aproximación II, pp.~22--26.
+Con $0<\varepsilon\le1$ y $1/\varepsilon$ entero, se define
+\[
+ p_{\max}=\max_{i\text{ restante}}p_i,\qquad
+ b=\frac{\varepsilon p_{\max}}{2m},\qquad
+ q_i=\left\lceil\frac{p_i}{b}\right\rceil.
+\]
+No se cambian los pesos. Los $q_i$ son índices enteros reescalados;
+$bq_i$ son beneficios redondeados, y $p_i$ son los beneficios reales.
+La salida informa $\sum_{i\in S}p_i$, nunca $\sum q_i$ ni $\sum bq_i$.
+Se admite ingresar \texttt{1/5} o \texttt{0.2}; se calcula con aritmética
+racional para evitar redondeos binarios accidentales.
+
+La PD almacena el mínimo peso necesario para alcanzar exactamente cada
+beneficio escalado:
+\[
+ F[i,v]=\min\{F[i-1,v],\ w_i+F[i-1,v-q_i]\}.
+\]
+Se omite la segunda alternativa si $v<q_i$; $F[0,0]=0$ y el resto es
+infinito. Se busca el mayor $v$ con $F[m,v]\le W$.
+
+\subsection{Pseudocódigo y estructuras}
+Se mantiene un arreglo de pesos mínimos y una fila de decisiones de bytes
+por objeto. El recorrido descendente impide reutilizar el mismo objeto.
+La decisión se guarda únicamente si mejora estrictamente el peso; en empates
+se conserva la alternativa anterior. $W+1$ actúa como infinito.
+\begin{lstlisting}
+ESCALADO(objetos, W, epsilon):
+    eliminar objetos imposibles y de beneficio cero
+    si no quedan objetos: devolver vacio
+    b = epsilon * max(beneficios) / (2*m)
+    q[i] = ceil(p[i]/b)
+    S = suma(q); pesos[0] = 0; pesos[1..S] = W+1
+    limite = 0
+    para i = 1..m:
+        tomar[i,0..S] = falso
+        limite += q[i]
+        para v = limite..q[i], descendiendo:
+            candidato = pesos[v-q[i]] + w[i]
+            si candidato < pesos[v]:
+                pesos[v] = candidato
+                tomar[i,v] = verdadero
+    v = mayor indice con pesos[v] <= W
+    recorrer i = m..1:
+        si tomar[i,v]: seleccionar i; v -= q[i]
+    devolver los objetos con sus beneficios originales
+\end{lstlisting}
+
+\subsection{Seguimiento}
+En el mismo ejemplo quedan $A,B,C$, $m=3$ y $p_{\max}=5$.
+Con $\varepsilon=1/2$, $b=5/12$ y $q=(12,8,8)$.
+Los estados factibles relevantes son:
+\begin{center}
+\begin{tabular}{lll}\toprule
+Objetos procesados & Beneficio escalado: peso mínimo & Mejor factible\\\midrule
+Ninguno & $0:0$ & Vacío\\
+$A$ & $0:0,\ 12:3$ & $A$\\
+$A,B$ & $0:0,\ 8:2,\ 12:3$ & $A$\\
+$A,B,C$ & $0:0,\ 8:2,\ 12:3,\ 16:4$ & $B,C$\\\bottomrule
+\end{tabular}
+\end{center}
+Los estados de peso superior a $W$ no mejoran el centinela y se consideran
+inalcanzables. La reconstrucción toma $C$ desde 16 y $B$ desde 8.
+El resultado escalado 16 representa beneficio redondeado $20/3$, pero
+el beneficio que se informa es el real: 6.
+
+\subsection{Garantía y complejidad}
+Para todo conjunto factible $T$ se cumple
+$p(T)\le bq(T)<p(T)+mb$. Si $S$ maximiza el beneficio escalado y
+$S^*$ es óptimo para el beneficio original:
+\[
+ \OPT=p(S^*)\le bq(S^*)\le bq(S)<p(S)+mb.
+\]
+Como $p_{\max}\le\OPT$, resulta
+$\ALG\ge(1-\varepsilon/2)\OPT$. Para $0<\varepsilon\le1$,
+$(1-\varepsilon/2)(1+\varepsilon)\ge1$, de modo que también
+$\OPT\le(1+\varepsilon)\ALG$, que es la forma presentada en clase.
+Esta condición no implica que se vaya a observar exactamente esa pérdida.
+
+Cada $q_i\le\lceil2m/\varepsilon\rceil$ y
+$S=\sum_iq_i=O(m^2/\varepsilon)$. El tiempo es
+$O(mS+n)=O(n^3/\varepsilon)$ en el peor caso. El arreglo de pesos ocupa
+$O(S)$ y las decisiones $O(mS)$ bytes, por lo que el espacio total es
+$O(n^3/\varepsilon)$. La reconstrucción cuesta $O(m)$.
+La inicialización de las filas de decisiones también se incluye en el costo.
+
+Aunque la PD original es pseudopolinomial, el esquema reescalado es
+polinomial en $n$ y $1/\varepsilon$: corresponde a un FPTAS. Se corrige
+así el uso del término ``pseudopolinomial'' en la diapositiva 24. La cota
+se expresa en operaciones aritméticas; la complejidad de bits también
+depende de la representación de los números.
+
+\section{Ejercicio 3: reinicios aleatorios}
+\subsection{Diseño, estructuras y fundamento del azar}
+Los materiales de algoritmos randomizados aportan el marco conceptual,
+no una receta de mochila. Se propone conservar el greedy de referencia
+y ejecutar $R$ construcciones adicionales. En cada construcción se genera
+una permutación uniforme de los objetos factibles y se carga en ese orden
+todo objeto que entra. Se conserva la mejor solución.
+
+La densidad no determina siempre una buena combinación entera: el ejemplo
+ya muestra que $B,C$ superan al objeto de mayor densidad $A$. Las
+permutaciones permiten explorar combinaciones que el orden fijo no visita,
+sin riesgo de empeorar la solución conservada.
+
+Se utiliza \texttt{random.Random(semilla)} local y \texttt{shuffle} de
+Python. La misma semilla, entrada y versión de Python permiten reproducir
+el resultado. No se modifica el generador global.
+\begin{lstlisting}
+RANDOMIZADO(objetos, W, R, semilla):
+    mejor = GREEDY(objetos, W)
+    L = lista de indices factibles
+    rng = generador_local(semilla)
+    repetir R veces:
+        rng.shuffle(L)
+        S = vacio; peso = 0
+        para i en L:
+            si peso + w[i] <= W:
+                agregar i a S; peso += w[i]
+        si beneficio(S) > beneficio(mejor): mejor = S
+    devolver mejor
+\end{lstlisting}
+
+\subsection{Seguimiento y naturaleza de la garantía}
+En el ejemplo, el greedy inicial vale 5. Una permutación posible es
+$B,C,A$: entran $B,C$ y se rechaza $A$; se guarda beneficio 6.
+Una permutación posterior $A,B,C$ obtiene 5, pero no reemplaza la mejor.
+Con $R=0$ se devuelve exactamente el greedy.
+
+Siempre se obtiene una solución factible, pero no necesariamente óptima:
+el error posible está en la calidad, no en la factibilidad. No es un algoritmo
+Las Vegas de optimización exacta. La garantía determinista de $1/2$ se hereda
+del greedy inicial; no se atribuye una garantía adicional a los reinicios.
+
+Bajo el modelo ideal de permutaciones independientes y uniformes, si un
+óptimo tiene $t$ de los $m$ objetos, toda permutación que ubica esos $t$
+objetos primero lo construye. Ese evento tiene probabilidad
+$t!(m-t)!/m!=1/\binom mt$. Por tanto, la probabilidad de no visitar ese
+evento en $R$ intentos es a lo sumo
+$(1-1/\binom mt)^R$. Es una cota que puede ser muy débil y no asegura
+convergencia rápida. El generador real es pseudoaleatorio y esta interpretación
+probabilística se refiere al modelo ideal, no a una semilla fija.
+
+\subsection{Complejidad}
+El greedy inicial cuesta $O(n\log n)$. Cada mezcla, recorrido, construcción
+y evaluación cuesta $O(n)$; total:
+\[
+ T(n,R)=O(n\log n+Rn),\qquad S(n,R)=O(n).
+\]
+Sólo se conserva la lista de índices, la solución actual y la mejor.
+No se almacenan las $R$ soluciones. El número de reinicios determina el
+tiempo, no la suerte de encontrar una buena solución.
+
+\section{Experimentación reproducible}
+\subsection{Datasets y criterios}
+Se utilizaron tamaños $n\in\{12,24,36,48,72\}$, dos instancias por tamaño
+y familia, y tres familias:
+\begin{itemize}
+ \item Independiente: $w_i$ uniforme entre 1 y 100, $p_i$ uniforme entre
+ 1 y 200. Explora densidades variadas.
+ \item Correlacionada: $p_i=w_i+20$, con los mismos pesos uniformes.
+ Favorece los objetos pequeños en densidad y permite estudiar el compromiso
+ entre cantidad y aprovechamiento de la capacidad.
+ \item Subconjunto: $p_i=w_i$. Todas las densidades son iguales; se
+ estudia el efecto del orden y de completar la capacidad.
+\end{itemize}
+En todas se usa $W=\lfloor\sum_iw_i/2\rfloor$. La semilla de cada instancia
+es $2026+100000f+100n+r$, con $f\in\{0,1,2\}$ y $r\in\{0,1\}$.
+Los archivos son parte de la entrega, no sólo recetas para generarlos.
+Se agrega el ejemplo pequeño, que exhibe una falla concreta del greedy.
+
+Se probaron $k\in\{1,2\}$, $\varepsilon\in\{1/2,1/5,1/10\}$ y
+$R\in\{10,100\}$. Se usaron cinco semillas de algoritmo (0 a 4) para
+cada configuración aleatoria. No se confunden semillas de generación
+de datos con semillas del algoritmo.
+
+Estos tamaños permiten medir todos los métodos sobre exactamente las
+mismas instancias y repetir la PD escalada de menor épsilon sin un costo
+excesivo. No constituyen una muestra representativa de todas las mochilas
+ni sustituyen un análisis de peor caso.
+
+\subsection{Protocolo de tiempos}
+Se realiza una llamada de calentamiento por instancia, configuración y
+semilla, seguida de tres mediciones con \texttt{perf\_counter\_ns}.
+Se incluyen validación, ordenamiento, generación aleatoria, cómputo y
+reconstrucción. Se excluyen lectura/escritura, generación del dataset,
+cálculo externo del óptimo y cotas. Los algoritmos se ejecutan
+secuencialmente; el orden de configuraciones se mezcla de manera
+reproducible en cada dataset.
+
+Primero se toma la mediana de las tres mediciones de cada combinación
+de instancia, configuración y semilla. Los gráficos temporales muestran
+la mediana de estos valores para cada $n$. Las repeticiones de tiempo
+con la misma semilla \emph{no} se cuentan como nuevas muestras de calidad.
+Para calidad se muestran media y rango mínimo--máximo entre instancias
+y semillas, no intervalos de confianza.
+
+\input{generado/entorno.tex}
+
+\subsection{Curvas teóricas de ajuste}
+Para cada serie se ajusta $t\approx c f$ por mínimos cuadrados sin
+intercepto: $c=\sum_j f_jt_j/\sum_j f_j^2$. Los modelos son:
+\[
+\begin{array}{ll}
+\text{Greedy:}& n\log_2 n,\\
+\text{PD:}& n(W+1),\\
+\text{Sahni:}& n\log_2 n+n\sum_{j=0}^{\min(k,n)}\binom nj,\\
+\text{Escalado:}& n^3/\varepsilon,\\
+\text{Randomizado:}& n\log_2 n+Rn.
+\end{array}
+\]
+Para cada tamaño se usa la mediana del modelo entre las instancias.
+El coeficiente se obtiene \emph{después} de medir. No se inventan tiempos
+a partir de la complejidad. El ajuste no implica una equivalencia exacta:
+por ejemplo, Sahni descarta subconjuntos inviables y la PD escalada
+depende de la suma real de los $q_i$. El $R^2$ se informa como descripción,
+no como prueba de complejidad.
+
+\section{Resultados}
+\subsection{Comparación de tiempos y calidad}
+\begin{center}\small
+\resizebox{\linewidth}{!}{\input{generado/tabla_resumen.tex}}
+\end{center}
+La tabla resume \emph{todos} los tamaños: sirve como panorama, no como
+comparación entre diferentes $n$. Los gráficos siguientes separan tamaños
+y parámetros. El CSV contiene el beneficio real, óptimo, tiempo y épsilon
+de cada ejecución del ejercicio 2.
+
+\figtiempo{ejercicio1_tiempos.pdf}{Ejercicio 1: Sahni y PD exacta sobre las mismas instancias.}
+\figtiempo{ejercicio2_tiempos.pdf}{Ejercicio 2: escalado para diferentes valores de épsilon.}
+\figtiempo{ejercicio3_tiempos.pdf}{Ejercicio 3: reinicios aleatorios frente a greedy y PD tradicional.}
+\figtiempo{calidad.pdf}{Calidad relativa al óptimo, incluyendo dispersión empírica.}
+
+\begin{center}\small
+\input{generado/tabla_ajustes.tex}
+\end{center}
+
+\subsection{Beneficios y cotas del ejercicio 1}
+La siguiente tabla compara Sahni con $k=2$, óptimo exacto y las dos cotas
+para cada dataset. LP se redondea sólo para mostrarla; el CSV conserva
+la fracción exacta. MT es entera.
+{\small\input{generado/tabla_cotas.tex}}
+
+\subsection{Interpretación y limitaciones}
+\input{discusion.tex}
+
+\input{ejercicio4.tex}
+
+\section{Validación}
+Se usa un oráculo independiente por enumeración de todos los subconjuntos
+en instancias pequeñas. Se verifica factibilidad, beneficio, unicidad de
+índices, invariancia de la entrada y relaciones
+$\ALG\le\OPT\le U_{\rm MT}\le U_{\rm LP}$.
+Se verifican las garantías de Sahni y escalado, y que el randomizado
+no empeore el greedy.
+
+Hay 160 instancias pseudoaleatorias con hasta nueve objetos y una
+enumeración de todas las listas de cuatro objetos del dominio
+$\{(1,1),(2,3),(3,4)\}$ para siete capacidades: 567 casos.
+Además se comprueban instancias vacías, capacidad cero, beneficios cero,
+objetos imposibles, duplicados, crítico final, beneficios muy grandes,
+entradas inválidas, redondeo hacia arriba, reproducibilidad y monotonía
+del mejor resultado al aumentar $R$ con la misma semilla.
+Se comprueba monotonía respecto de $k$, pero no se exige monotonía
+empírica respecto de épsilon: distintos redondeos pueden cambiar la
+solución sin violar la garantía.
+
+Cuando el TP1 está disponible, se contrastan greedy y PD contra sus
+implementaciones originales en 40 instancias por método. Esta prueba
+se omite automáticamente en la entrega autónoma.
+Los tests son evidencia de implementación, no reemplazan las demostraciones.
+Se agregan pruebas de FB y BT contra enumeración independiente, una
+regresión con sus funciones originales del TP1 sin ejecutar sus demos, y
+pruebas de PLE contra PD. Las pruebas de PLE se omiten si PuLP/CBC no está
+disponible; para reproducir el ejercicio 4 sí se exige instalarlo.
+
+\section{Instrucciones de ejecución y entrega}
+Desde la carpeta del TP2, con Python 3.10 o posterior:
+\begin{lstlisting}
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python resolver.py datos/ejemplo.txt --algoritmo todos
+python resolver.py datos/ejemplo.txt --algoritmo escalado --epsilon 1/10
+python resolver.py datos/ejemplo.txt --algoritmo randomizado --repeticiones 100 --semilla 3
+python experimentos.py
+python graficar.py
+python experimentos.py --ejercicio4
+python graficar4.py
+cd informe
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+\end{lstlisting}
+El formato es compatible con el generador del TP1: capacidad en la primera
+línea y luego un par \texttt{peso,beneficio} por línea, sin encabezado.
+La salida de \texttt{resolver.py} es JSON con parámetros, índices, beneficios
+reales, pesos, tiempos y cotas.
+
+Después de revisar el informe, desde la carpeta del TP2:
+\begin{lstlisting}
+python empaquetar.py
+\end{lstlisting}
+El ZIP incluye fuentes Python y LaTeX, PDF compilado, datasets, gráficos,
+resultados crudos, resúmenes y metadatos del entorno. No incluye el TP1.
+Los tiempos no serán idénticos al repetir en otro equipo, pero las instancias
+y los beneficios deben reproducirse bajo el mismo entorno.
+Los tamaños grandes pueden agotar memoria en PD tradicional o escalada;
+la interfaz no garantiza que todo parámetro sea computacionalmente viable.
+La orden \texttt{python resolver.py datos/ejemplo.txt --algoritmo ocho}
+ejecuta los ocho métodos en el ejemplo. \texttt{todos} conserva la
+comparación de los cinco métodos de los ejercicios 1--3.
+Para reproducir las mediciones del ejercicio 4 se requieren PuLP y el
+ejecutable CBC; \path{requirements.txt} restringe PuLP a versiones previas
+a 4 por compatibilidad con la API utilizada en el TP1.
+
+\section{Uso de herramientas de inteligencia artificial}
+\textbf{Sección pendiente de redacción manual por los integrantes.}
+La consigna exige que esta sección sea escrita por el grupo y no por IA.
+Por ese motivo no se proporciona una declaración redactada automáticamente.
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{itemize}
+ \item \textit{Algoritmos de aproximación I} [Diapositivas de clase].
+ (2026). Teoría de Algoritmos, Curso Echevarría, Facultad de Ingeniería,
+ Universidad de Buenos Aires.
+ \item \textit{Algoritmos de aproximación II} [Diapositivas de clase].
+ (2026). Teoría de Algoritmos, Curso Echevarría, Facultad de Ingeniería,
+ Universidad de Buenos Aires.
+ \item \textit{Algoritmos randomizados I} [Diapositivas de clase].
+ (2026). Teoría de Algoritmos, Curso Echevarría, Facultad de Ingeniería,
+ Universidad de Buenos Aires.
+ \item \textit{Algoritmos randomizados II} [Diapositivas de clase].
+ (2026). Teoría de Algoritmos, Curso Echevarría, Facultad de Ingeniería,
+ Universidad de Buenos Aires.
+\end{itemize}
+\end{document}
