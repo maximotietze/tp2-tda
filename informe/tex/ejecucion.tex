@@ -1,0 +1,52 @@
+\section{Instrucciones de compilación y ejecución}
+Los programas están escritos en \textbf{Python 3} (se utilizó Python 3.14) y no requieren compilación. La única dependencia externa es la biblioteca \textbf{PuLP}, que utiliza la programación lineal del TP1:
+
+\begin{lstlisting}[language=bash]
+python3 -m pip install -r requirements.txt
+\end{lstlisting}
+
+Todos los programas se ejecutan \textbf{desde la carpeta raíz del proyecto} (para que encuentren las carpetas \texttt{datos/} y \texttt{resultados/}):
+
+\begin{table}[H]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Archivo} & \textbf{Contenido} & \textbf{Ejecución} \\
+\hline
+\texttt{problema1.py} & Sahni, cota lineal, cota de Martello y Toth, óptimo & \texttt{python3 problema1.py} \\
+\hline
+\texttt{problema2.py} & Esquema de aproximación con $\varepsilon$ parametrizable & \texttt{python3 problema2.py} \\
+\hline
+\texttt{problema3.py} & Algoritmo randomizado, comparación con Greedy y PD & \texttt{python3 problema3.py} \\
+\hline
+\texttt{problema4.py} & Comparación de tiempos de todos los algoritmos & \texttt{python3 problema4.py} \\
+\hline
+\texttt{crear\_mochila.py} & Generación de los sets de datos & \texttt{python3 crear\_mochila.py} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Archivos fuente del TP2.}
+\end{table}
+
+\subsection*{Estructura de la entrega}
+\begin{itemize}
+    \item \texttt{problema1.py} a \texttt{problema4.py} y \texttt{crear\_mochila.py}: fuentes del TP2.
+    \item \texttt{tp1/}: algoritmos del TP1 utilizados como referencia (fuerza bruta, backtracking, greedy, programación dinámica y programación lineal).
+    \item \texttt{datos/}: sets de datos utilizados (24 archivos: 12 tamaños por 2 tipos).
+    \item \texttt{resultados/}: resultados de cada problema. Los archivos \texttt{.csv} tienen los datos medidos y los \texttt{.txt}, la salida por pantalla de cada programa.
+    \item \texttt{informe/}: fuentes de este informe y script para generar los gráficos y las tablas a partir de los resultados.
+\end{itemize}
+
+\subsection*{Parámetros}
+ Los parámetros de cada problema se encuentran al comienzo del bloque principal de cada archivo (el que se ejecuta al correr el programa):
+\begin{itemize}
+    \item \texttt{problema1.py}: los valores de $k$ (lista \texttt{valores\_k}).
+    \item \texttt{problema2.py}: los valores de $\varepsilon$ (lista \texttt{epsilones}).
+    \item \texttt{problema3.py}: \texttt{intentos} y \texttt{k\_max}.
+    \item \texttt{problema4.py}: \texttt{K\_SAHNI}, \texttt{EPSILON} y \texttt{K\_MAX}.
+\end{itemize}
+
+\subsection*{Tiempos y memoria}
+ La ejecución completa de los cuatro problemas tarda alrededor de 4 minutos (\texttt{problema4.py}, poco más de 2 minutos). La PD tradicional con $n=1000$ necesita cerca de 1,4 GB de memoria.

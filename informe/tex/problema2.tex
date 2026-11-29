@@ -1,0 +1,238 @@
+\section{Problema 2 - Esquema de aproximación arbitrariamente bueno}
+En esta sección se resuelve la mochila con un \textbf{esquema de aproximación} cuyo parámetro $\varepsilon$ permite elegir qué tan cerca del óptimo debe quedar la solución. El algoritmo de Programación Dinámica tradicional tiene complejidad $O(nW)$, que es rápida cuando la capacidad y los pesos son chicos, aunque los beneficios sean grandes. La idea del esquema es el camino inverso: armar una PD que sea rápida cuando los \textbf{beneficios} son chicos, aunque $W$ y los pesos sean grandes, y luego \textbf{reducir los beneficios} redondeándolos.
+
+Los pasos son:
+\begin{enumerate}
+    \item Se calcula $b = \frac{\varepsilon}{2n}\cdot v_{max}$, donde $v_{max}$ es el mayor beneficio.
+    \item Cada beneficio $v_i$ se redondea hacia arriba al múltiplo de $b$ más cercano. Se guarda $\tilde{v}_i = \ceil*{v_i / b}$, es decir, cuántas veces entra $b$.
+    \item Se resuelve el problema con los beneficios $\tilde{v}_i$ mediante una PD donde \texttt{OPT[i][V]} es el \textbf{peso mínimo} necesario para alcanzar exactamente el beneficio $V$ usando los primeros $i$ elementos.
+    \item Se elige el mayor $V$ con \texttt{OPT[n][V]} $\le W$ y se reconstruye el subconjunto.
+\end{enumerate}
+Como los pesos no se modifican, \textbf{la solución obtenida siempre es válida}: nunca se pasa de la capacidad. Lo único que cambia es qué tan buena es.
+
+\subsection{Supuestos}
+Además de los supuestos generales de la \hyperref[sec:supuestos]{Sección \ref*{sec:supuestos}}:
+\begin{itemize}
+    \item $\varepsilon > 0$ se pasa por parámetro. La garantía que se demuestra a continuación vale para $0 < \varepsilon \le 1$, que es el rango utilizado (en clase se pide además que $1/\varepsilon$ sea entero, pero el programa acepta cualquier valor).
+    \item Todos los elementos que quedan después del filtro entran solos en la mochila, por lo que $v_{max}$ corresponde a un elemento que puede estar en una solución.
+    \item Si ningún elemento entra solo, el algoritmo devuelve la solución vacía.
+\end{itemize}
+
+\subsection{Diseño}
+
+\subsubsection{Pseudocódigo}
+\begin{lstlisting}[language=Python]
+FUNCION mochila_aproximada(elementos, W, epsilon):
+    validos = [e PARA CADA e EN elementos SI e.peso <= W]
+    n = TAMANIO(validos)
+    SI n == 0 ENTONCES DEVOLVER []
+
+    v_max = MAXIMO(beneficio de cada elemento de validos)
+    b = epsilon * v_max / (2 * n)
+    escalados = [TECHO(beneficio / b) PARA CADA elemento EN validos]
+    suma_escalados = SUMA(escalados)
+
+    // OPT[i][V] = peso minimo para llegar al beneficio escalado V con los primeros i
+    OPT = matriz (n+1) x (suma_escalados+1) llena de INFINITO
+    OPT[0][0] = 0
+
+    acumulado = 0
+    POR CADA i DESDE 1 HASTA n HACER
+        peso = validos[i-1].peso
+        valor = escalados[i-1]
+        acumulado += valor
+        POR CADA V DESDE 0 HASTA acumulado HACER
+            OPT[i][V] = OPT[i-1][V]
+            SI valor <= V Y OPT[i-1][V-valor] + peso < OPT[i][V] ENTONCES
+                OPT[i][V] = OPT[i-1][V-valor] + peso
+
+    mejor_V = 0
+    POR CADA V DESDE 0 HASTA suma_escalados HACER
+        SI OPT[n][V] <= W ENTONCES
+            mejor_V = V
+
+    DEVOLVER reconstruir_solucion(OPT, validos, escalados, mejor_V)
+
+FUNCION reconstruir_solucion(OPT, validos, escalados, V):
+    solucion = []
+    POR CADA i DESDE n HASTA 1 (decreciente) HACER
+        SI OPT[i][V] != OPT[i-1][V] ENTONCES
+            solucion.AGREGAR(validos[i-1])
+            V -= escalados[i-1]
+    DEVOLVER INVERTIR(solucion)
+\end{lstlisting}
+
+La recurrencia de la PD es:
+\[
+OPT[i][V] = \min\Bigl(OPT[i-1][V],\; OPT[i-1][V-\tilde{v}_i] + w_i\Bigr) \quad (\text{la segunda opción solo si } \tilde{v}_i \le V)
+\]
+Es decir: para llegar al beneficio $V$ con los primeros $i$ elementos, o no se usa el elemento $i$, o se lo usa y hay que llegar a $V-\tilde{v}_i$ con los primeros $i-1$, sumando su peso.
+
+\subsubsection{Estructuras de Datos}
+\begin{itemize}
+    \item \textbf{Lista \texttt{validos}:} tuplas \texttt{(peso, beneficio)} de los elementos que entran solos en la mochila.
+    \item \textbf{Lista \texttt{escalados}:} beneficio reescalado $\tilde{v}_i$ (un entero) de cada elemento, en la misma posición que en \texttt{validos}.
+    \item \textbf{Matriz \texttt{OPT}} de $(n+1) \times (\tilde{S}+1)$, con $\tilde{S} = \sum \tilde{v}_i$: guarda el peso mínimo para cada beneficio escalado exacto. El valor \texttt{inf} indica que ese beneficio no puede alcanzarse. Es la misma estructura que la PD alternativa del TP1, pero con los beneficios ya reducidos.
+    \item \textbf{Lista \texttt{solucion}:} elementos seleccionados, que se arma al reconstruir desde la matriz.
+\end{itemize}
+
+\subsection{Seguimiento}
+Se utiliza la siguiente instancia con $\varepsilon = 1$:
+\[
+Elementos = \{(5,40),\,(4,35),\,(6,50),\,(3,18)\} \quad W = 10
+\]
+La solución óptima es $\{(4,35),(6,50)\}$ con beneficio $85$.
+
+\subsubsection*{Paso 1: cálculo de $b$ y reescalado} Todos los elementos entran solos ($n=4$) y $v_{max} = 50$, por lo que
+\[
+b = \frac{\varepsilon}{2n}\,v_{max} = \frac{1}{8}\cdot 50 = 6{,}25
+\]
+
+\begin{table}[H]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Elemento} & \textbf{Peso} & \textbf{Beneficio $v_i$} & $v_i / b$ & \textbf{Escalado $\tilde{v}_i$} \\
+\hline
+1 & 5 & 40 & 6,40 & 7 \\
+\hline
+2 & 4 & 35 & 5,60 & 6 \\
+\hline
+3 & 6 & 50 & 8,00 & 8 \\
+\hline
+4 & 3 & 18 & 2,88 & 3 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Reescalado de los beneficios del seguimiento.}
+\end{table}
+
+Los beneficios pasan de valer hasta $50$ a valer hasta $8$ y $\tilde{S} = 7+6+8+3 = 24$, por lo que la matriz \texttt{OPT} tiene $5 \times 25$ celdas.
+
+\subsubsection*{Paso 2: llenado de \texttt{OPT}} Se muestran solo las celdas con valor finito, con el formato \texttt{V: peso mínimo}:
+
+\begin{table}[H]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|c|l|p{9cm}|}
+\hline
+$i$ & \textbf{Elemento agregado} & \textbf{Celdas finitas de OPT[$i$]} \\
+\hline
+0 & -- & 0:0 \\
+\hline
+1 & $(5,40)$, $\tilde{v}=7$ & 0:0, 7:5 \\
+\hline
+2 & $(4,35)$, $\tilde{v}=6$ & 0:0, 6:4, 7:5, 13:9 \\
+\hline
+3 & $(6,50)$, $\tilde{v}=8$ & 0:0, 6:4, 7:5, 8:6, 13:9, 14:10, 15:11, 21:15 \\
+\hline
+4 & $(3,18)$, $\tilde{v}=3$ & 0:0, 3:3, 6:4, 7:5, 8:6, 9:7, 10:8, 11:9, 13:9, 14:10, 15:11, 16:12, 17:13, 18:14, 21:15, 24:18 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Filas de la matriz \texttt{OPT} durante el seguimiento.}
+\end{table}
+
+Por ejemplo, la celda $13{:}9$ de la fila 2 sale de $OPT[1][13-6] + 4 = OPT[1][7] + 4 = 5 + 4 = 9$ (se usan los elementos 1 y 2). La celda $14{:}10$ de la fila 3 sale de $OPT[2][14-8] + 6 = OPT[2][6] + 6 = 4 + 6 = 10$ (elementos 2 y 3).
+
+\subsubsection*{Paso 3: elección de $V$} Se busca el mayor $V$ de la fila 4 con $OPT[4][V] \le 10$. Para $V=14$ el peso mínimo es $10 \le W$, pero para $V=15$ es $11 > W$ y lo mismo para los $V$ mayores. Entonces \texttt{mejor\_V} $= 14$.
+
+\subsubsection*{Paso 4: reconstrucción} Se recorre desde $i = 4$ con $V = 14$:
+
+\begin{table}[H]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|c|l|l|c|}
+\hline
+$i$ & \textbf{Comparación} & \textbf{Decisión} & $V$ queda \\
+\hline
+4 & $OPT[4][14]=10 = OPT[3][14]=10$ & no se toma & 14 \\
+\hline
+3 & $OPT[3][14]=10 \ne OPT[2][14]=\infty$ & se toma $(6,50)$ & $14-8=6$ \\
+\hline
+2 & $OPT[2][6]=4 \ne OPT[1][6]=\infty$ & se toma $(4,35)$ & $6-6=0$ \\
+\hline
+1 & $OPT[1][0]=0 = OPT[0][0]=0$ & no se toma & 0 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Reconstrucción de la solución.}
+\end{table}
+
+\textbf{Resultado:} $\{(4,35),(6,50)\}$, con peso $10$ y beneficio real $35+50 = \boxed{85}$, que coincide con el óptimo. Notar que el algoritmo optimizó con los beneficios redondeados (el valor escalado de la solución es $14 \cdot 6{,}25 = 87{,}5$) pero se informa el beneficio real.
+
+\subsection{Análisis de complejidad}
+Sea $\tilde{v}_{max} = \ceil*{v_{max}/b} = \ceil*{2n/\varepsilon}$ el mayor beneficio escalado. Entonces $\tilde{S} = \sum_i \tilde{v}_i \le n \cdot \tilde{v}_{max} = O(n^2/\varepsilon)$.
+
+\begin{enumerate}
+    \item \textbf{Preparación:} filtrar, calcular $v_{max}$ y reescalar cuesta $O(n)$.
+    \item \textbf{Creación de la matriz:} tiene $(n+1)(\tilde{S}+1)$ celdas, que es $O(n \cdot \tilde{S}) = O(n^3/\varepsilon)$.
+    \item \textbf{Llenado:} para cada elemento se recorren a lo sumo $\tilde{S}$ valores de $V$, con operaciones $O(1)$ en cada uno: $O(n \cdot \tilde{S}) = O(n^3/\varepsilon)$.
+    \item \textbf{Elección de $V$ y reconstrucción:} $O(\tilde{S})$ y $O(n)$ respectivamente.
+\end{enumerate}
+\[
+T(n,\varepsilon) = O(n) + O(n^3/\varepsilon) + O(n^3/\varepsilon) + O(n^2/\varepsilon + n) = \boxed{O\!\left(\frac{n^3}{\varepsilon}\right)}
+\]
+El \textbf{espacio} está dominado por la matriz \texttt{OPT}, también $O(n^3/\varepsilon)$.
+
+Para un $\varepsilon$ fijo la complejidad es polinomial en $n$. Más aún, es polinomial en $1/\varepsilon$, por lo que se trata de un \textbf{esquema de aproximación completamente polinomial}. El costo de la precisión se paga en el tiempo y la memoria: reducir $\varepsilon$ a la décima parte multiplica por $10$ ambos. Notar además que la complejidad \textbf{no depende de $W$}, a diferencia de la PD tradicional $O(nW)$.
+
+\subsection{Garantía de calidad}
+Sea $S$ la solución del algoritmo (óptima para los beneficios $\tilde{v}_i$), $S^*$ una solución óptima para los beneficios originales y $v(X)=\sum_{i \in X} v_i$. Como el redondeo es hacia arriba, $v_i \le \tilde{v}_i b < v_i + b$ para todo $i$. Entonces:
+\[
+v(S^*) \le \sum_{i\in S^*} \tilde{v}_i b \le \sum_{i\in S} \tilde{v}_i b < v(S) + n b = v(S) + \frac{\varepsilon}{2} v_{max}
+\]
+donde la segunda desigualdad vale porque $S$ es óptima para los beneficios redondeados. Por otro lado, el elemento de mayor beneficio solo es una solución válida, así que $\sum_{i\in S}\tilde{v}_i b \ge \tilde{v}_{max} b \ge v_{max}$, y entonces $v(S) > v_{max} - nb = v_{max}\left(1-\frac{\varepsilon}{2}\right)$. Reemplazando $v_{max}$:
+\[
+OPT < v(S)\left(1 + \frac{\varepsilon/2}{1-\varepsilon/2}\right) = \frac{v(S)}{1-\varepsilon/2} \le (1+\varepsilon)\, v(S) \qquad (0<\varepsilon \le 1)
+\]
+Es decir, $OPT \le (1+\varepsilon)\,v(S)$, y la solución se aleja del óptimo a lo sumo un $\frac{\varepsilon}{1+\varepsilon}$ del valor óptimo (por ejemplo $50\%$ para $\varepsilon=1$, $33{,}3\%$ para $\varepsilon=0{,}5$ y $9{,}1\%$ para $\varepsilon=0{,}1$). Se verificó esta cota comparando contra fuerza bruta en miles de instancias chicas aleatorias.
+
+\subsection{Set de datos}
+Se utilizaron instancias aleatorias y correlacionadas (\hyperref[sec:datos]{Sección \ref*{sec:datos}}) con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200\}$ y $\varepsilon \in \{1,\ 0{,}5,\ 0{,}25,\ 0{,}1\}$, es decir, diez instancias, cada una resuelta con los cuatro valores de $\varepsilon$ (40 ejecuciones en total). No se pasó de $n=200$ porque la matriz \texttt{OPT} crece como $n^3/\varepsilon$: con $n=200$ y $\varepsilon=0{,}1$ ya tiene decenas de millones de celdas y el programa tarda más de 10 segundos.
+
+\subsection{Resultados}
+Para cada ejecución, el valor de $\varepsilon$, el resultado del algoritmo, el resultado óptimo (obtenido con la PD tradicional del TP1) y el tiempo se presentan en las siguientes tablas.
+
+\input{tex/tabla_p2_valores_aleatoria}
+\input{tex/tabla_p2_valores_correlacionada}
+\input{tex/tabla_p2_desvios}
+
+\begin{itemize}
+    \item En las \textbf{instancias aleatorias} el algoritmo encontró el óptimo en las 20 ejecuciones, incluso con $\varepsilon=1$.
+    \item En las \textbf{instancias correlacionadas} aparecen diferencias: el desvío máximo fue $1\%$ ($n=10$, $\varepsilon=1$) y bajó a $0{,}087\%$ con $\varepsilon=0{,}5$, $0{,}043\%$ con $\varepsilon=0{,}25$ y $0\%$ con $\varepsilon=0{,}1$.
+    \item \textbf{Los desvíos reales son mucho menores a los máximos garantizados} ($\varepsilon/(1+\varepsilon)$): $1\%$ frente a $50\%$ con $\varepsilon=1$. La garantía es un peor caso y las instancias generadas no lo alcanzan. Además, el error que introduce el redondeo es de a lo sumo $b$ por elemento, chico frente al beneficio de los elementos, por lo que en estas instancias el óptimo del problema reescalado suele coincidir con el del problema original.
+    \item Al achicar $\varepsilon$ el desvío tiende a $0$, como lo indica la teoría.
+\end{itemize}
+
+\subsection{Tiempos de ejecución}
+\input{tex/tabla_p2_tiempos}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/grafico_aprox_epsilon.png}
+    \caption{Tiempo de ejecución en función de $n$ para cada $\varepsilon$. Los puntos son las mediciones y las líneas, el ajuste por mínimos cuadrados de la curva teórica $c\cdot n^3/\varepsilon$ (con una única constante $c$ por tipo de instancia).}
+    \label{fig:tiempos-aprox}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{graficos/grafico_aprox_inv_epsilon.png}
+    \caption{Tiempo de ejecución en función de $1/\varepsilon$ para $n=200$. Las líneas son el ajuste lineal.}
+    \label{fig:tiempos-aprox-eps}
+\end{figure}
+
+Las mediciones se ajustan bien a $O(n^3/\varepsilon)$: la constante de ajuste es $c \approx 1{,}24\cdot10^{-7}$ s para las aleatorias y $1{,}58\cdot10^{-7}$ s para las correlacionadas. La diferencia entre tipos viene de que la cantidad real de celdas es $\tilde{S} \approx \frac{2n^2}{\varepsilon}\cdot\frac{\bar{v}}{v_{max}}$, donde $\bar{v}/v_{max}$ es el beneficio promedio sobre el máximo: $\approx 0{,}5$ en las aleatorias y $\approx 0{,}67$ en las correlacionadas, lo que explica un cociente cercano a $1{,}3$ entre ambas constantes.
+
+Los cocientes también coinciden con lo esperado. Al duplicar $n$ de $100$ a $200$ con $\varepsilon=0{,}1$ (aleatoria) el tiempo pasa de $1{,}26$ s a $9{,}85$ s, un factor de $7{,}8$ (frente a $2^3=8$). Y al pasar de $\varepsilon=1$ a $\varepsilon=0{,}1$ con $n=200$ pasa de $0{,}99$ s a $9{,}85$ s, un factor de $9{,}9$ (frente a $10$). \textbf{Se corresponde con la complejidad $O(n^3/\varepsilon)$ determinada inicialmente}.
+
+\subsection{Conclusiones del problema}
+\begin{itemize}
+    \item El esquema permite \textbf{elegir la precisión}: el usuario fija $\varepsilon$ y obtiene una garantía de que $OPT \le (1+\varepsilon)\,v(S)$, a cambio de un tiempo que crece como $1/\varepsilon$.
+    \item En la práctica las soluciones fueron prácticamente óptimas, con desvíos de a lo sumo $1\%$ en el peor de los casos medidos.
+    \item Para estas instancias ($W = 50n$ y pesos chicos) la PD tradicional $O(nW)$ resulta más rápida que este esquema: para $n=200$ tarda $0{,}19$ s frente a $1$ s o más del esquema. El esquema conviene cuando la capacidad y los pesos son enormes y los beneficios son chicos o pueden redondearse, ya que su costo no depende de $W$.
+\end{itemize}

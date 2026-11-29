@@ -1,0 +1,70 @@
+aleatoria n=10 capacidad=500 intentos=50
+  PD (optimo): 3253 - 0.0004 s
+  Greedy:      3253 - 0.000010 s
+  Randomizado: min=3253 prom=3253.0 max=3253 - 0.0001 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=20 capacidad=1000 intentos=100
+  PD (optimo): 8407 - 0.0018 s
+  Greedy:      8355 - 0.000007 s
+  Randomizado: min=8407 prom=8407.0 max=8407 - 0.0002 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=50 capacidad=2500 intentos=250
+  PD (optimo): 18235 - 0.0120 s
+  Greedy:      18235 - 0.000017 s
+  Randomizado: min=18235 prom=18235.0 max=18235 - 0.0010 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=100 capacidad=5000 intentos=500
+  PD (optimo): 40253 - 0.0483 s
+  Greedy:      40219 - 0.000027 s
+  Randomizado: min=40253 prom=40253.0 max=40253 - 0.0032 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=200 capacidad=10000 intentos=1000
+  PD (optimo): 83956 - 0.1983 s
+  Greedy:      83941 - 0.000049 s
+  Randomizado: min=83941 prom=83941.0 max=83941 - 0.0117 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=500 capacidad=25000 intentos=2500
+  PD (optimo): 201020 - 1.3128 s
+  Greedy:      200991 - 0.000099 s
+  Randomizado: min=201011 prom=201011.0 max=201011 - 0.0724 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+aleatoria n=1000 capacidad=50000 intentos=5000
+  PD (optimo): 402039 - 5.1302 s
+  Greedy:      402038 - 0.000186 s
+  Randomizado: min=402038 prom=402038.0 max=402038 - 0.2740 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=10 capacidad=500 intentos=50
+  PD (optimo): 1100 - 0.0006 s
+  Greedy:      1079 - 0.000007 s
+  Randomizado: min=1084 prom=1088.3 max=1091 - 0.0001 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=20 capacidad=1000 intentos=100
+  PD (optimo): 2300 - 0.0017 s
+  Greedy:      2212 - 0.000006 s
+  Randomizado: min=2283 prom=2290.3 max=2298 - 0.0002 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=50 capacidad=2500 intentos=250
+  PD (optimo): 5700 - 0.0115 s
+  Greedy:      5592 - 0.000015 s
+  Randomizado: min=5687 prom=5695.7 max=5700 - 0.0010 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=100 capacidad=5000 intentos=500
+  PD (optimo): 11600 - 0.0463 s
+  Greedy:      11477 - 0.000026 s
+  Randomizado: min=11586 prom=11590.5 max=11599 - 0.0033 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=200 capacidad=10000 intentos=1000
+  PD (optimo): 24400 - 0.1913 s
+  Greedy:      24379 - 0.000046 s
+  Randomizado: min=24400 prom=24400.0 max=24400 - 0.0118 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=500 capacidad=25000 intentos=2500
+  PD (optimo): 61500 - 1.2261 s
+  Greedy:      61439 - 0.000100 s
+  Randomizado: min=61500 prom=61500.0 max=61500 - 0.0697 s (promedio de 10 ejecuciones)
+--------------------------------------------------
+correlacionada n=1000 capacidad=50000 intentos=5000
+  PD (optimo): 121300 - 4.9321 s
+  Greedy:      121219 - 0.000202 s
+  Randomizado: min=121300 prom=121300.0 max=121300 - 0.2672 s (promedio de 10 ejecuciones)
+--------------------------------------------------

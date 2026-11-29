@@ -1,0 +1,186 @@
+\section{Problema 3 - Algoritmo randomizado}
+En esta sección se diseña un \textbf{algoritmo randomizado} para resolver la mochila de forma aproximada. El diseño parte de dos observaciones:
+\begin{itemize}
+    \item El Greedy es muy rápido pero siempre toma las mismas decisiones: si la lista ordenada por $\frac{v_i}{w_i}$ lo lleva a una mala mochila, no tiene forma de corregirlo.
+    \item El algoritmo de Sahni corrige ese problema probando todas las bases de hasta $k$ elementos, pero esto cuesta $O(n^{k+1})$, que se vuelve prohibitivo para $k$ o $n$ grandes.
+\end{itemize}
+El algoritmo propuesto es una \textbf{versión randomizada de Sahni}: en lugar de probar todas las bases, se prueban solamente $T$ bases \textbf{elegidas al azar}. Cada base se completa con Greedy y se devuelve la mejor mochila encontrada.
+
+Es un algoritmo de tipo \textbf{Monte Carlo}: el tiempo de ejecución está acotado (no depende de la suerte) y la solución siempre es válida, pero puede no ser la óptima.
+
+\subsection{Supuestos}
+Además de los supuestos generales de la \hyperref[sec:supuestos]{Sección \ref*{sec:supuestos}}:
+\begin{itemize}
+    \item Los parámetros son la cantidad de intentos $T$ y el tamaño máximo de la base $k_{max}$ (una constante chica; se usó $k_{max}=3$ y $T=5n$).
+    \item Se utiliza un generador de números pseudoaleatorios con distribución uniforme (\texttt{random} de Python). Para que los resultados sean reproducibles, los programas fijan la semilla (valor 2026).
+    \item Los resultados pueden cambiar de una ejecución a otra. Por eso, cada instancia se ejecutó \textbf{10 veces} y se informan el mínimo, el promedio y el máximo.
+\end{itemize}
+
+\subsection{Diseño}
+
+\subsubsection{Pseudocódigo}
+\begin{lstlisting}[language=Python]
+FUNCION mochila_randomizada(elementos, W, intentos, k_max):
+    validos = [e PARA CADA e EN elementos SI e.peso <= W]
+    ordenados = ORDENAR(validos, valor/peso, decreciente)
+    n = TAMANIO(ordenados)
+    SI n == 0 ENTONCES DEVOLVER []
+
+    // Punto de partida: greedy puro (base vacia)
+    (mejor_beneficio, mejor_solucion) = completar_con_greedy(ordenados, W, [])
+
+    // Y el elemento de mayor beneficio solo (elemento critico del greedy mejorado)
+    POR CADA elemento EN ordenados HACER
+        SI elemento.beneficio > mejor_beneficio ENTONCES
+            mejor_beneficio = elemento.beneficio
+            mejor_solucion = [elemento]
+
+    // Intentos al azar
+    REPETIR intentos VECES
+        k = ENTERO_AL_AZAR(1, MINIMO(k_max, n))
+        base = MUESTRA_AL_AZAR(k posiciones distintas entre 0 y n-1)
+        peso_base = SUMA(ordenados[i].peso PARA CADA i EN base)
+        SI peso_base <= W ENTONCES
+            (beneficio, solucion) = completar_con_greedy(ordenados, W, base)
+            SI beneficio > mejor_beneficio ENTONCES
+                mejor_beneficio = beneficio
+                mejor_solucion = solucion
+
+    DEVOLVER mejor_solucion
+
+FUNCION completar_con_greedy(ordenados, W, base):
+    solucion = [ordenados[i] PARA CADA i EN base]
+    peso = SUMA(peso de los elementos de la base)
+    beneficio = SUMA(beneficio de los elementos de la base)
+    POR CADA i DESDE 0 HASTA n-1 HACER
+        SI i NO ESTA EN base ENTONCES
+            (peso_i, beneficio_i) = ordenados[i]
+            SI peso + peso_i <= W ENTONCES
+                solucion.AGREGAR(ordenados[i])
+                peso += peso_i
+                beneficio += beneficio_i
+    DEVOLVER (beneficio, solucion)
+\end{lstlisting}
+
+Los dos puntos de partida tienen un propósito: el Greedy con elemento crítico del TP1 compara el Greedy puro contra el elemento crítico solo, y el mejor elemento solo tiene un beneficio al menos tan grande como el del elemento crítico. Si se parte de la mejor de ambas soluciones, \textbf{el resultado nunca es peor que el del Greedy mejorado} y se hereda su garantía de calidad $\frac{1}{2}$. El azar solo puede aportar mejoras sobre esa base.
+
+\subsubsection{Estructuras de Datos}
+\begin{itemize}
+    \item \textbf{Lista \texttt{ordenados}:} elementos que entran solos, ordenados por $\frac{v_i}{w_i}$ de mayor a menor.
+    \item \textbf{Lista \texttt{base}:} entre 1 y $k_{max}$ posiciones de \texttt{ordenados} sorteadas en cada intento (\texttt{random.sample} garantiza que no se repitan).
+    \item \textbf{Lista \texttt{solucion}:} mochila armada en el intento actual, y \texttt{mejor\_solucion} con la mejor hasta el momento.
+\end{itemize}
+
+\subsection{Uso del azar}
+\label{sec:azar}
+Se justifica el uso del azar en este algoritmo con los siguientes puntos:
+
+\begin{enumerate}
+    \item \textbf{Romper la rigidez del Greedy.} El Greedy, al ser determinista, siempre construye la misma mochila a partir de la misma lista. Al elegir bases al azar se fuerza la inclusión de combinaciones de elementos que el Greedy nunca consideraría (por ejemplo, un elemento de peor relación $\frac{v_i}{w_i}$ que se ``acomoda'' mejor en el espacio restante). Es el mismo uso del azar que en clase para romper simetrías o evitar que una decisión fija arruine un caso particular.
+
+    \item \textbf{Muestrear en vez de enumerar.} Sahni garantiza $\frac{k}{k+1}$ porque en algún momento evalúa la base correcta, pero para encontrarla recorre $O(n^k)$ bases. Muchas de ellas son equivalentes o inútiles. Sortear $T$ bases permite explorar el espacio en $O(T\cdot n)$, con $T$ elegido por el usuario, a cambio de que la garantía deje de ser segura y pase a ser \emph{probabilística}.
+
+    \item \textbf{Amplificación de la probabilidad de éxito.} Si una base buena es una de las $\binom{n}{k}$ posibles de tamaño $k$, la probabilidad de sortearla en un intento es $p = \frac{1}{k_{max}\binom{n}{k}}$ (primero hay que sortear el tamaño $k$ y luego la base exacta). Como los intentos son independientes, la probabilidad de \textbf{fallar en todos} es
+    \[
+    (1-p)^T \le e^{-pT}
+    \]
+    que decrece exponencialmente al aumentar $T$. Por ejemplo, para bases de un solo elemento ($k=1$, $p = \frac{1}{3n}$) con $T=5n$ intentos la probabilidad de no sortear una base buena específica es a lo sumo $e^{-5/3} \approx 19\%$; con $T = 15 n$ baja a $e^{-5} < 1\%$. Para bases de dos elementos $p$ es mucho más chica ($\approx \frac{2}{3n^2}$), por lo que ya no se puede asegurar nada con $T$ lineal en $n$, pero en la práctica hay muchas bases buenas, no solo una.
+
+    \item \textbf{Monte Carlo y no Las Vegas.} El algoritmo es Monte Carlo porque no existe una forma barata de verificar que la mochila encontrada es óptima, por lo que no se puede reintentar ``hasta acertar'' (como en N-Reinas). En cambio, se fija el tiempo de antemano (que es lo que se quiere de una heurística para un problema NP-Hard) y se acepta que la respuesta pueda ser subóptima. Esta es la característica de los algoritmos Monte Carlo: tiempo acotado y respuesta posiblemente incorrecta, con probabilidad que se puede reducir aumentando $T$.
+\end{enumerate}
+
+\subsection{Seguimiento}
+Se utiliza la instancia del seguimiento del Problema 1:
+\[
+Elementos = \{(4,7), (6,11), (2,6), (5,10)\} \quad W = 10
+\]
+con $T = 4$ intentos y $k_{max} = 2$, y la semilla \texttt{random.seed(1)} para poder reproducir el ejemplo. Como en cada corrida los sorteos podrían dar otro resultado, esta es una de las ejecuciones posibles, elegida porque muestra todo el comportamiento del algoritmo.
+
+\subsubsection*{Preparación} Ordenados por $\frac{v_i}{w_i}$: $(2,6)_{[0]},\ (5,10)_{[1]},\ (6,11)_{[2]},\ (4,7)_{[3]}$ (entre corchetes, la posición).
+
+\subsubsection*{Puntos de partida} Greedy puro: entran $(2,6)$ y $(5,10)$, con peso $7$ y beneficio $16$. El mejor elemento solo es $(6,11)$ con beneficio $11$, que no supera a $16$. Entonces \texttt{mejor\_beneficio} $= 16$.
+
+\subsubsection*{Intentos al azar}
+\begin{table}[H]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{|c|c|l|c|l|c|c|}
+\hline
+\textbf{Intento} & $k$ & \textbf{Base (posiciones)} & \textbf{Peso base} & \textbf{Completado} & \textbf{Benef.} & \textbf{Mejor} \\
+\hline
+1 & 1 & $\{0\} = \{(2,6)\}$ & 2 & agrega $(5,10)$ & 16 & 16 \\
+\hline
+2 & 2 & $\{0,1\} = \{(2,6),(5,10)\}$ & 7 & nada entra & 16 & 16 \\
+\hline
+3 & 2 & $\{3,2\} = \{(4,7),(6,11)\}$ & 10 & mochila llena & 18 & \textbf{18} \\
+\hline
+4 & 2 & $\{1,0\} = \{(5,10),(2,6)\}$ & 7 & nada entra & 16 & 18 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\caption{Seguimiento de los intentos del algoritmo randomizado.}
+\end{table}
+
+En el intento 3 el sorteo cayó en la base $\{(4,7),(6,11)\}$, que es la que el Greedy nunca elegiría solo. Si en algún intento saliera una base que no entra en la mochila (por ejemplo $\{(5,10),(6,11)\}$, de peso $11 > W$), el intento se descarta sin completarlo.
+
+\textbf{Resultado:} $\{(4,7),(6,11)\}$ con beneficio $18$, que es el óptimo. Con otra semilla podrían salir bases menos favorables y el resultado sería $16$ (el Greedy), pero nunca menos que eso.
+
+\subsection{Análisis de complejidad}
+Sean $n$ la cantidad de elementos, $T$ la cantidad de intentos y $k_{max}$ el tamaño máximo de la base (una constante).
+
+\begin{enumerate}
+    \item \textbf{Preparación:} filtrar $O(n)$ y ordenar $O(n \log n)$.
+    \item \textbf{Puntos de partida:} el Greedy puro recorre la lista una vez ($O(n)$) y la búsqueda del mejor elemento solo también ($O(n)$).
+    \item \textbf{Cada intento:} sortear $k$ y la base cuesta $O(k_{max})$; calcular su peso, $O(k_{max})$; y completarla con Greedy, $O(n \cdot k_{max})$ (en cada posición se verifica si pertenece a la base). Como $k_{max}$ es constante, cada intento cuesta $O(n)$.
+    \item \textbf{Todos los intentos:} $O(T \cdot n)$.
+\end{enumerate}
+\[
+T(n) = O(n\log n) + O(n) + O(T\cdot n) = \boxed{O(n\log n + T\cdot n)}
+\]
+En particular, con $T = 5n$ intentos (la elección usada en las pruebas) el tiempo es $\boxed{O(n^2)}$. Notar que el tiempo \textbf{no depende de la capacidad $W$} ni de los valores de los beneficios.
+
+\textbf{Espacio:} se almacenan la lista ordenada y las soluciones ($O(n)$) y la base, de a lo sumo $k_{max}$ posiciones. El espacio total es $\boxed{O(n)}$, sin importar la cantidad de intentos, porque en cada intento solo se conserva la mejor solución.
+
+En comparación, la PD tradicional tiene tiempo y espacio $O(nW)$, y para $W=50n$ eso significa $O(n^2)$ de tiempo con una constante mayor y, sobre todo, $O(n^2)$ de memoria (la matriz completa): en las pruebas con $n=1000$ la PD llegó a ocupar alrededor de $1{,}4$ GB.
+
+\subsection{Set de datos}
+Se utilizaron las instancias aleatorias y correlacionadas de la \hyperref[sec:datos]{Sección \ref*{sec:datos}} con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200,\allowbreak 500,\allowbreak 1000\}$, $T = 5n$ y $k_{max}=3$. Cada instancia se ejecutó 10 veces con el algoritmo randomizado; el Greedy y la PD son deterministas y se ejecutaron una vez.
+
+\subsection{Comparación con Greedy y Programación Dinámica}
+Se compara con el \textbf{Greedy con elemento crítico} (Ejercicio 2 del TP1) y la \textbf{Programación Dinámica tradicional} (Ejercicio 3A del TP1), tanto en el resultado como en el tiempo.
+
+\input{tex/tabla_p3_valores}
+
+\begin{itemize}
+    \item \textbf{El randomizado nunca queda por debajo del Greedy} (ni siquiera en su mínimo), como se espera del diseño.
+    \item En las \textbf{instancias aleatorias}, el Greedy ya queda muy cerca del óptimo (a menos de $0{,}2\%$ salvo $n=20$, donde queda a $0{,}6\%$). El randomizado encuentra el óptimo para $n\le 100$ en todas las ejecuciones y, para $n \ge 200$, queda a menos de $0{,}02\%$ del óptimo.
+    \item En las \textbf{instancias correlacionadas}, que son las difíciles, el Greedy se aleja más (entre $1\%$ y $3{,}8\%$ del óptimo para $n \le 100$) y el randomizado lo mejora claramente: en promedio queda a $1{,}1\%$, $0{,}4\%$, $0{,}08\%$ y $0{,}08\%$ del óptimo para $n=10, 20, 50, 100$, respectivamente, y alcanza el óptimo en todas las ejecuciones para $n \ge 200$.
+    \item \textbf{Variabilidad:} la diferencia entre el mínimo y el máximo de las 10 ejecuciones es nula en casi todas las instancias, salvo en las correlacionadas chicas, donde aparece (por ejemplo $1084$ a $1091$ para $n=10$ y $2283$ a $2298$ para $n=20$). Para $n$ chico, $T=5n$ es una cantidad pequeña de intentos y el resultado depende más de la suerte; para $n$ grande el algoritmo es muy estable.
+    \item El randomizado \textbf{no siempre alcanza el óptimo}: por ejemplo, en la instancia correlacionada de $n=10$ ninguna de las 10 ejecuciones llegó a $1100$. Con más intentos ($T$ mayor) o con un $k_{max}$ más grande esto mejora, a costa de tiempo.
+\end{itemize}
+
+\input{tex/tabla_p3_tiempos}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/grafico_randomizado.png}
+    \caption{Izquierda: tiempo del randomizado y ajuste $c\cdot n^2$ (con $T=5n$). Derecha: comparación de tiempos de PD, randomizado y Greedy (escala logarítmica).}
+    \label{fig:tiempos-rand}
+\end{figure}
+
+\subsection{Tiempos de ejecución}
+El tiempo del randomizado se ajusta bien a la curva $c\cdot n^2$ con $c \approx 2{,}7\cdot 10^{-7}$ s (Figura~\ref{fig:tiempos-rand}, izquierda): al duplicar $n$ de $500$ a $1000$ el tiempo pasa de $72$ ms a $274$ ms, un factor de $3{,}8$ (frente a $4$ esperado). \textbf{Se corresponde con la complejidad $O(n\log n + T\cdot n) = O(n^2)$ determinada}.
+
+Respecto de los otros dos algoritmos (Figura~\ref{fig:tiempos-rand}, derecha):
+\begin{itemize}
+    \item El \textbf{Greedy} es el más rápido por varios órdenes de magnitud: $O(n\log n)$ y solo $0{,}19$ ms para $n=1000$. Es unas $1500$ veces más rápido que el randomizado, que a cambio mejora la calidad en las instancias difíciles.
+    \item La \textbf{PD} es la más lenta: para $n=1000$ tarda $5{,}1$ s frente a $0{,}27$ s del randomizado ($\approx 19$ veces más). La distancia entre ambas crece con $n$ (para $n=10$ es de $4$ veces) y, además, la PD depende de $W$ y de una matriz de memoria $O(nW)$, algo que el randomizado no necesita. Esa velocidad extra se paga con el óptimo no garantizado.
+\end{itemize}
+
+\subsection{Conclusiones del problema}
+\begin{itemize}
+    \item El algoritmo randomizado es un \textbf{punto intermedio} entre Greedy y PD: casi tan bueno como la PD en las instancias probadas, a un costo $O(n^2)$ de tiempo y $O(n)$ de espacio, independiente de $W$.
+    \item El azar aporta valor sobre todo en las instancias donde el Greedy falla (las correlacionadas). En las aleatorias grandes el Greedy ya es casi óptimo y hay poco para mejorar.
+    \item La cantidad de intentos $T$ es un parámetro que permite elegir entre calidad y tiempo, y la probabilidad de no encontrar una buena base decrece exponencialmente con $T$.
+\end{itemize}

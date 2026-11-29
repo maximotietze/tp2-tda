@@ -1,0 +1,60 @@
+aleatoria n=10 capacidad=500 optimo=3253
+  epsilon=1: 3253 (desvio 0.000%, maximo permitido 50.0%) - 0.0002 s
+  epsilon=0.5: 3253 (desvio 0.000%, maximo permitido 33.3%) - 0.0003 s
+  epsilon=0.25: 3253 (desvio 0.000%, maximo permitido 20.0%) - 0.0006 s
+  epsilon=0.1: 3253 (desvio 0.000%, maximo permitido 9.1%) - 0.0015 s
+--------------------------------------------------
+aleatoria n=20 capacidad=1000 optimo=8407
+  epsilon=1: 8407 (desvio 0.000%, maximo permitido 50.0%) - 0.0011 s
+  epsilon=0.5: 8407 (desvio 0.000%, maximo permitido 33.3%) - 0.0024 s
+  epsilon=0.25: 8407 (desvio 0.000%, maximo permitido 20.0%) - 0.0047 s
+  epsilon=0.1: 8407 (desvio 0.000%, maximo permitido 9.1%) - 0.0122 s
+--------------------------------------------------
+aleatoria n=50 capacidad=2500 optimo=18235
+  epsilon=1: 18235 (desvio 0.000%, maximo permitido 50.0%) - 0.0144 s
+  epsilon=0.5: 18235 (desvio 0.000%, maximo permitido 33.3%) - 0.0299 s
+  epsilon=0.25: 18235 (desvio 0.000%, maximo permitido 20.0%) - 0.0597 s
+  epsilon=0.1: 18235 (desvio 0.000%, maximo permitido 9.1%) - 0.1537 s
+--------------------------------------------------
+aleatoria n=100 capacidad=5000 optimo=40253
+  epsilon=1: 40253 (desvio 0.000%, maximo permitido 50.0%) - 0.1215 s
+  epsilon=0.5: 40253 (desvio 0.000%, maximo permitido 33.3%) - 0.2450 s
+  epsilon=0.25: 40253 (desvio 0.000%, maximo permitido 20.0%) - 0.5060 s
+  epsilon=0.1: 40253 (desvio 0.000%, maximo permitido 9.1%) - 1.2620 s
+--------------------------------------------------
+aleatoria n=200 capacidad=10000 optimo=83956
+  epsilon=1: 83956 (desvio 0.000%, maximo permitido 50.0%) - 0.9939 s
+  epsilon=0.5: 83956 (desvio 0.000%, maximo permitido 33.3%) - 2.0009 s
+  epsilon=0.25: 83956 (desvio 0.000%, maximo permitido 20.0%) - 4.0258 s
+  epsilon=0.1: 83956 (desvio 0.000%, maximo permitido 9.1%) - 9.8483 s
+--------------------------------------------------
+correlacionada n=10 capacidad=500 optimo=1100
+  epsilon=1: 1089 (desvio 1.000%, maximo permitido 50.0%) - 0.0004 s
+  epsilon=0.5: 1100 (desvio 0.000%, maximo permitido 33.3%) - 0.0004 s
+  epsilon=0.25: 1100 (desvio 0.000%, maximo permitido 20.0%) - 0.0007 s
+  epsilon=0.1: 1100 (desvio 0.000%, maximo permitido 9.1%) - 0.0017 s
+--------------------------------------------------
+correlacionada n=20 capacidad=1000 optimo=2300
+  epsilon=1: 2296 (desvio 0.174%, maximo permitido 50.0%) - 0.0013 s
+  epsilon=0.5: 2298 (desvio 0.087%, maximo permitido 33.3%) - 0.0025 s
+  epsilon=0.25: 2299 (desvio 0.043%, maximo permitido 20.0%) - 0.0049 s
+  epsilon=0.1: 2300 (desvio 0.000%, maximo permitido 9.1%) - 0.0122 s
+--------------------------------------------------
+correlacionada n=50 capacidad=2500 optimo=5700
+  epsilon=1: 5699 (desvio 0.018%, maximo permitido 50.0%) - 0.0193 s
+  epsilon=0.5: 5699 (desvio 0.018%, maximo permitido 33.3%) - 0.0403 s
+  epsilon=0.25: 5700 (desvio 0.000%, maximo permitido 20.0%) - 0.0799 s
+  epsilon=0.1: 5700 (desvio 0.000%, maximo permitido 9.1%) - 0.2037 s
+--------------------------------------------------
+correlacionada n=100 capacidad=5000 optimo=11600
+  epsilon=1: 11600 (desvio 0.000%, maximo permitido 50.0%) - 0.1610 s
+  epsilon=0.5: 11600 (desvio 0.000%, maximo permitido 33.3%) - 0.3224 s
+  epsilon=0.25: 11600 (desvio 0.000%, maximo permitido 20.0%) - 0.6490 s
+  epsilon=0.1: 11600 (desvio 0.000%, maximo permitido 9.1%) - 1.6463 s
+--------------------------------------------------
+correlacionada n=200 capacidad=10000 optimo=24400
+  epsilon=1: 24400 (desvio 0.000%, maximo permitido 50.0%) - 1.2397 s
+  epsilon=0.5: 24400 (desvio 0.000%, maximo permitido 33.3%) - 2.4079 s
+  epsilon=0.25: 24400 (desvio 0.000%, maximo permitido 20.0%) - 4.8696 s
+  epsilon=0.1: 24400 (desvio 0.000%, maximo permitido 9.1%) - 12.7042 s
+--------------------------------------------------

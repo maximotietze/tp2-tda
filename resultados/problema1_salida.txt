@@ -1,0 +1,96 @@
+aleatoria n=10 capacidad=500
+  Cota relajacion lineal: 3713.71
+  Cota Martello y Toth:   3703
+  Optimo exacto (PD):     3253
+  Sahni k=1: 3253 (desvio 0.000%) - 0.0000 s
+  Sahni k=2: 3253 (desvio 0.000%) - 0.0001 s
+--------------------------------------------------
+aleatoria n=20 capacidad=1000
+  Cota relajacion lineal: 8536.69
+  Cota Martello y Toth:   8527
+  Optimo exacto (PD):     8407
+  Sahni k=1: 8407 (desvio 0.000%) - 0.0001 s
+  Sahni k=2: 8407 (desvio 0.000%) - 0.0005 s
+--------------------------------------------------
+aleatoria n=50 capacidad=2500
+  Cota relajacion lineal: 18242.00
+  Cota Martello y Toth:   18240
+  Optimo exacto (PD):     18235
+  Sahni k=1: 18235 (desvio 0.000%) - 0.0001 s
+  Sahni k=2: 18235 (desvio 0.000%) - 0.0034 s
+--------------------------------------------------
+aleatoria n=100 capacidad=5000
+  Cota relajacion lineal: 40291.41
+  Cota Martello y Toth:   40290
+  Optimo exacto (PD):     40253
+  Sahni k=1: 40253 (desvio 0.000%) - 0.0005 s
+  Sahni k=2: 40253 (desvio 0.000%) - 0.0250 s
+--------------------------------------------------
+aleatoria n=200 capacidad=10000
+  Cota relajacion lineal: 83985.15
+  Cota Martello y Toth:   83983
+  Optimo exacto (PD):     83956
+  Sahni k=1: 83941 (desvio 0.018%) - 0.0020 s
+  Sahni k=2: 83941 (desvio 0.018%) - 0.2078 s
+--------------------------------------------------
+aleatoria n=500 capacidad=25000
+  Cota relajacion lineal: 201028.94
+  Cota Martello y Toth:   201028
+  Optimo exacto (PD):     201020
+  Sahni k=1: 201011 (desvio 0.004%) - 0.0122 s
+  Sahni k=2: 201011 (desvio 0.004%) - 3.4312 s
+--------------------------------------------------
+aleatoria n=1000 capacidad=50000
+  Cota relajacion lineal: 402052.27
+  Cota Martello y Toth:   402052
+  Optimo exacto (PD):     402039
+  Sahni k=1: 402038 (desvio 0.000%) - 0.0490 s
+--------------------------------------------------
+correlacionada n=10 capacidad=500
+  Cota relajacion lineal: 1120.59
+  Cota Martello y Toth:   1116
+  Optimo exacto (PD):     1100
+  Sahni k=1: 1084 (desvio 1.455%) - 0.0000 s
+  Sahni k=2: 1089 (desvio 1.000%) - 0.0000 s
+--------------------------------------------------
+correlacionada n=20 capacidad=1000
+  Cota relajacion lineal: 2370.40
+  Cota Martello y Toth:   2369
+  Optimo exacto (PD):     2300
+  Sahni k=1: 2270 (desvio 1.304%) - 0.0000 s
+  Sahni k=2: 2295 (desvio 0.217%) - 0.0003 s
+--------------------------------------------------
+correlacionada n=50 capacidad=2500
+  Cota relajacion lineal: 5780.60
+  Cota Martello y Toth:   5780
+  Optimo exacto (PD):     5700
+  Sahni k=1: 5654 (desvio 0.807%) - 0.0001 s
+  Sahni k=2: 5697 (desvio 0.053%) - 0.0033 s
+--------------------------------------------------
+correlacionada n=100 capacidad=5000
+  Cota relajacion lineal: 11685.42
+  Cota Martello y Toth:   11685
+  Optimo exacto (PD):     11600
+  Sahni k=1: 11534 (desvio 0.569%) - 0.0005 s
+  Sahni k=2: 11593 (desvio 0.060%) - 0.0257 s
+--------------------------------------------------
+correlacionada n=200 capacidad=10000
+  Cota relajacion lineal: 24414.69
+  Cota Martello y Toth:   24414
+  Optimo exacto (PD):     24400
+  Sahni k=1: 24400 (desvio 0.000%) - 0.0020 s
+  Sahni k=2: 24400 (desvio 0.000%) - 0.2099 s
+--------------------------------------------------
+correlacionada n=500 capacidad=25000
+  Cota relajacion lineal: 61543.57
+  Cota Martello y Toth:   61543
+  Optimo exacto (PD):     61500
+  Sahni k=1: 61499 (desvio 0.002%) - 0.0126 s
+  Sahni k=2: 61500 (desvio 0.000%) - 3.3252 s
+--------------------------------------------------
+correlacionada n=1000 capacidad=50000
+  Cota relajacion lineal: 121357.04
+  Cota Martello y Toth:   121357
+  Optimo exacto (PD):     121300
+  Sahni k=1: 121278 (desvio 0.018%) - 0.0495 s
+--------------------------------------------------

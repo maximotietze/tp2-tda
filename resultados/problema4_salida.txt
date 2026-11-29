@@ -1,0 +1,230 @@
+aleatoria n=5 capacidad=250
+  cota lineal=3151.11  cota Martello-Toth=3126
+  fuerza_bruta    beneficio=    3126  tiempo=0.000008 s
+  backtracking    beneficio=    3126  tiempo=0.000007 s
+  greedy          beneficio=    3126  tiempo=0.000002 s
+  pd_tradicional  beneficio=    3126  tiempo=0.000108 s
+  prog_lineal     beneficio=    3126  tiempo=0.011900 s
+  aprox1_sahni    beneficio=    3126  tiempo=0.000016 s
+  aprox2_epsilon  beneficio=    3126  tiempo=0.000060 s
+  randomizado     beneficio=    3126  tiempo=0.000051 s
+--------------------------------------------------
+aleatoria n=10 capacidad=500
+  cota lineal=3713.71  cota Martello-Toth=3703
+  fuerza_bruta    beneficio=    3253  tiempo=0.000149 s
+  backtracking    beneficio=    3253  tiempo=0.000087 s
+  greedy          beneficio=    3253  tiempo=0.000002 s
+  pd_tradicional  beneficio=    3253  tiempo=0.000403 s
+  prog_lineal     beneficio=    3253  tiempo=0.015737 s
+  aprox1_sahni    beneficio=    3253  tiempo=0.000048 s
+  aprox2_epsilon  beneficio=    3253  tiempo=0.000291 s
+  randomizado     beneficio=    3253  tiempo=0.000102 s
+--------------------------------------------------
+aleatoria n=15 capacidad=750
+  cota lineal=4944.39  cota Martello-Toth=4898
+  fuerza_bruta    beneficio=    4732  tiempo=0.004742 s
+  backtracking    beneficio=    4732  tiempo=0.002258 s
+  greedy          beneficio=    4639  tiempo=0.000006 s
+  pd_tradicional  beneficio=    4732  tiempo=0.000975 s
+  prog_lineal     beneficio=    4732  tiempo=0.017440 s
+  aprox1_sahni    beneficio=    4639  tiempo=0.000155 s
+  aprox2_epsilon  beneficio=    4732  tiempo=0.000875 s
+  randomizado     beneficio=    4639  tiempo=0.000214 s
+--------------------------------------------------
+aleatoria n=20 capacidad=1000
+  cota lineal=8536.69  cota Martello-Toth=8527
+  fuerza_bruta    beneficio=    8407  tiempo=0.155170 s
+  backtracking    beneficio=    8407  tiempo=0.078758 s
+  greedy          beneficio=    8355  tiempo=0.000005 s
+  pd_tradicional  beneficio=    8407  tiempo=0.001705 s
+  prog_lineal     beneficio=    8407  tiempo=0.033659 s
+  aprox1_sahni    beneficio=    8407  tiempo=0.000261 s
+  aprox2_epsilon  beneficio=    8407  tiempo=0.002233 s
+  randomizado     beneficio=    8407  tiempo=0.000262 s
+--------------------------------------------------
+aleatoria n=25 capacidad=1250
+  cota lineal=12017.24  cota Martello-Toth=12000
+  fuerza_bruta    beneficio=   11912  tiempo=4.815398 s
+  backtracking    beneficio=   11912  tiempo=4.217360 s
+  greedy          beneficio=   11606  tiempo=0.000006 s
+  pd_tradicional  beneficio=   11912  tiempo=0.002731 s
+  prog_lineal     beneficio=   11912  tiempo=0.025889 s
+  aprox1_sahni    beneficio=   11912  tiempo=0.000551 s
+  aprox2_epsilon  beneficio=   11912  tiempo=0.004819 s
+  randomizado     beneficio=   11912  tiempo=0.000353 s
+--------------------------------------------------
+aleatoria n=30 capacidad=1500
+  cota lineal=14115.22  cota Martello-Toth=14114
+  greedy          beneficio=   13791  tiempo=0.000004 s
+  pd_tradicional  beneficio=   13998  tiempo=0.003960 s
+  prog_lineal     beneficio=   13998  tiempo=0.030422 s
+  aprox1_sahni    beneficio=   13998  tiempo=0.000839 s
+  aprox2_epsilon  beneficio=   13998  tiempo=0.007595 s
+  randomizado     beneficio=   13998  tiempo=0.000466 s
+--------------------------------------------------
+aleatoria n=40 capacidad=2000
+  cota lineal=17527.47  cota Martello-Toth=17527
+  greedy          beneficio=   17276  tiempo=0.000005 s
+  pd_tradicional  beneficio=   17464  tiempo=0.007213 s
+  prog_lineal     beneficio=   17464  tiempo=0.025048 s
+  aprox1_sahni    beneficio=   17464  tiempo=0.001847 s
+  aprox2_epsilon  beneficio=   17464  tiempo=0.016098 s
+  randomizado     beneficio=   17397  tiempo=0.000719 s
+--------------------------------------------------
+aleatoria n=50 capacidad=2500
+  cota lineal=18242.00  cota Martello-Toth=18240
+  greedy          beneficio=   18235  tiempo=0.000007 s
+  pd_tradicional  beneficio=   18235  tiempo=0.011192 s
+  prog_lineal     beneficio=   18235  tiempo=0.017215 s
+  aprox1_sahni    beneficio=   18235  tiempo=0.003512 s
+  aprox2_epsilon  beneficio=   18235  tiempo=0.029125 s
+  randomizado     beneficio=   18235  tiempo=0.000995 s
+--------------------------------------------------
+aleatoria n=100 capacidad=5000
+  cota lineal=40291.41  cota Martello-Toth=40290
+  greedy          beneficio=   40219  tiempo=0.000012 s
+  pd_tradicional  beneficio=   40253  tiempo=0.046808 s
+  prog_lineal     beneficio=   40253  tiempo=0.042382 s
+  aprox1_sahni    beneficio=   40253  tiempo=0.025372 s
+  aprox2_epsilon  beneficio=   40253  tiempo=0.245506 s
+  randomizado     beneficio=   40253  tiempo=0.003174 s
+--------------------------------------------------
+aleatoria n=200 capacidad=10000
+  cota lineal=83985.15  cota Martello-Toth=83983
+  greedy          beneficio=   83941  tiempo=0.000024 s
+  pd_tradicional  beneficio=   83956  tiempo=0.193565 s
+  prog_lineal     beneficio=   83956  tiempo=0.042318 s
+  aprox1_sahni    beneficio=   83941  tiempo=0.208409 s
+  aprox2_epsilon  beneficio=   83956  tiempo=1.960379 s
+  randomizado     beneficio=   83941  tiempo=0.011711 s
+--------------------------------------------------
+aleatoria n=500 capacidad=25000
+  cota lineal=201028.94  cota Martello-Toth=201028
+  greedy          beneficio=  200991  tiempo=0.000068 s
+  pd_tradicional  beneficio=  201020  tiempo=1.248098 s
+  prog_lineal     beneficio=  201020  tiempo=0.070265 s
+  aprox1_sahni    beneficio=  201011  tiempo=3.281257 s
+  randomizado     beneficio=  201011  tiempo=0.070344 s
+--------------------------------------------------
+aleatoria n=1000 capacidad=50000
+  cota lineal=402052.27  cota Martello-Toth=402052
+  greedy          beneficio=  402038  tiempo=0.000224 s
+  pd_tradicional  beneficio=  402039  tiempo=5.002378 s
+  prog_lineal     beneficio=  402039  tiempo=0.101122 s
+  randomizado     beneficio=  402038  tiempo=0.272997 s
+--------------------------------------------------
+correlacionada n=5 capacidad=250
+  cota lineal=449.30  cota Martello-Toth=449
+  fuerza_bruta    beneficio=     260  tiempo=0.000009 s
+  backtracking    beneficio=     260  tiempo=0.000003 s
+  greedy          beneficio=     243  tiempo=0.000002 s
+  pd_tradicional  beneficio=     260  tiempo=0.000076 s
+  prog_lineal     beneficio=     260  tiempo=0.011853 s
+  aprox1_sahni    beneficio=     260  tiempo=0.000016 s
+  aprox2_epsilon  beneficio=     254  tiempo=0.000119 s
+  randomizado     beneficio=     260  tiempo=0.000038 s
+--------------------------------------------------
+correlacionada n=10 capacidad=500
+  cota lineal=1120.59  cota Martello-Toth=1116
+  fuerza_bruta    beneficio=    1100  tiempo=0.000152 s
+  backtracking    beneficio=    1100  tiempo=0.000118 s
+  greedy          beneficio=    1079  tiempo=0.000002 s
+  pd_tradicional  beneficio=    1100  tiempo=0.000476 s
+  prog_lineal     beneficio=    1100  tiempo=0.013124 s
+  aprox1_sahni    beneficio=    1089  tiempo=0.000055 s
+  aprox2_epsilon  beneficio=    1100  tiempo=0.000413 s
+  randomizado     beneficio=    1089  tiempo=0.000105 s
+--------------------------------------------------
+correlacionada n=15 capacidad=750
+  cota lineal=1516.41  cota Martello-Toth=1515
+  fuerza_bruta    beneficio=    1450  tiempo=0.004836 s
+  backtracking    beneficio=    1450  tiempo=0.002355 s
+  greedy          beneficio=    1365  tiempo=0.000004 s
+  pd_tradicional  beneficio=    1450  tiempo=0.000949 s
+  prog_lineal     beneficio=    1450  tiempo=0.017755 s
+  aprox1_sahni    beneficio=    1444  tiempo=0.000117 s
+  aprox2_epsilon  beneficio=    1450  tiempo=0.001246 s
+  randomizado     beneficio=    1432  tiempo=0.000164 s
+--------------------------------------------------
+correlacionada n=20 capacidad=1000
+  cota lineal=2370.40  cota Martello-Toth=2369
+  fuerza_bruta    beneficio=    2300  tiempo=0.149642 s
+  backtracking    beneficio=    2300  tiempo=0.140719 s
+  greedy          beneficio=    2212  tiempo=0.000005 s
+  pd_tradicional  beneficio=    2300  tiempo=0.001701 s
+  prog_lineal     beneficio=    2300  tiempo=0.032316 s
+  aprox1_sahni    beneficio=    2295  tiempo=0.000266 s
+  aprox2_epsilon  beneficio=    2298  tiempo=0.002524 s
+  randomizado     beneficio=    2288  tiempo=0.000261 s
+--------------------------------------------------
+correlacionada n=25 capacidad=1250
+  cota lineal=2856.92  cota Martello-Toth=2856
+  fuerza_bruta    beneficio=    2850  tiempo=4.764791 s
+  backtracking    beneficio=    2850  tiempo=2.500843 s
+  greedy          beneficio=    2839  tiempo=0.000006 s
+  pd_tradicional  beneficio=    2850  tiempo=0.002743 s
+  prog_lineal     beneficio=    2850  tiempo=0.024879 s
+  aprox1_sahni    beneficio=    2850  tiempo=0.000698 s
+  aprox2_epsilon  beneficio=    2850  tiempo=0.005142 s
+  randomizado     beneficio=    2848  tiempo=0.000354 s
+--------------------------------------------------
+correlacionada n=30 capacidad=1500
+  cota lineal=3517.50  cota Martello-Toth=3516
+  greedy          beneficio=    3472  tiempo=0.000004 s
+  pd_tradicional  beneficio=    3500  tiempo=0.003975 s
+  prog_lineal     beneficio=    3500  tiempo=0.014386 s
+  aprox1_sahni    beneficio=    3500  tiempo=0.000933 s
+  aprox2_epsilon  beneficio=    3500  tiempo=0.008620 s
+  randomizado     beneficio=    3500  tiempo=0.000484 s
+--------------------------------------------------
+correlacionada n=40 capacidad=2000
+  cota lineal=5340.74  cota Martello-Toth=5339
+  greedy          beneficio=    5234  tiempo=0.000005 s
+  pd_tradicional  beneficio=    5300  tiempo=0.007119 s
+  prog_lineal     beneficio=    5300  tiempo=0.048904 s
+  aprox1_sahni    beneficio=    5300  tiempo=0.001945 s
+  aprox2_epsilon  beneficio=    5299  tiempo=0.018750 s
+  randomizado     beneficio=    5300  tiempo=0.000766 s
+--------------------------------------------------
+correlacionada n=50 capacidad=2500
+  cota lineal=5780.60  cota Martello-Toth=5780
+  greedy          beneficio=    5592  tiempo=0.000007 s
+  pd_tradicional  beneficio=    5700  tiempo=0.011767 s
+  prog_lineal     beneficio=    5700  tiempo=0.061843 s
+  aprox1_sahni    beneficio=    5697  tiempo=0.003368 s
+  aprox2_epsilon  beneficio=    5699  tiempo=0.041774 s
+  randomizado     beneficio=    5692  tiempo=0.000991 s
+--------------------------------------------------
+correlacionada n=100 capacidad=5000
+  cota lineal=11685.42  cota Martello-Toth=11685
+  greedy          beneficio=   11477  tiempo=0.000011 s
+  pd_tradicional  beneficio=   11600  tiempo=0.046598 s
+  prog_lineal     beneficio=   11600  tiempo=0.030118 s
+  aprox1_sahni    beneficio=   11593  tiempo=0.026933 s
+  aprox2_epsilon  beneficio=   11600  tiempo=0.330438 s
+  randomizado     beneficio=   11589  tiempo=0.003293 s
+--------------------------------------------------
+correlacionada n=200 capacidad=10000
+  cota lineal=24414.69  cota Martello-Toth=24414
+  greedy          beneficio=   24379  tiempo=0.000024 s
+  pd_tradicional  beneficio=   24400  tiempo=0.192813 s
+  prog_lineal     beneficio=   24400  tiempo=0.028586 s
+  aprox1_sahni    beneficio=   24400  tiempo=0.215303 s
+  aprox2_epsilon  beneficio=   24400  tiempo=2.479864 s
+  randomizado     beneficio=   24400  tiempo=0.011970 s
+--------------------------------------------------
+correlacionada n=500 capacidad=25000
+  cota lineal=61543.57  cota Martello-Toth=61543
+  greedy          beneficio=   61439  tiempo=0.000063 s
+  pd_tradicional  beneficio=   61500  tiempo=1.229991 s
+  prog_lineal     beneficio=   61500  tiempo=0.027056 s
+  aprox1_sahni    beneficio=   61500  tiempo=3.334003 s
+  randomizado     beneficio=   61499  tiempo=0.070549 s
+--------------------------------------------------
+correlacionada n=1000 capacidad=50000
+  cota lineal=121357.04  cota Martello-Toth=121357
+  greedy          beneficio=  121219  tiempo=0.000140 s
+  pd_tradicional  beneficio=  121300  tiempo=4.998062 s
+  prog_lineal     beneficio=  121300  tiempo=0.031659 s
+  randomizado     beneficio=  121300  tiempo=0.268480 s
+--------------------------------------------------
