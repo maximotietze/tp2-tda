@@ -62,7 +62,7 @@ FUNCION completar_con_greedy(ordenados, W, base):
     DEVOLVER (beneficio, solucion)
 \end{lstlisting}
 
-Los dos puntos de partida tienen un propósito: el Greedy con elemento crítico del TP1 compara el Greedy puro contra el elemento crítico solo, y el mejor elemento solo tiene un beneficio al menos tan grande como el del elemento crítico. Si se parte de la mejor de ambas soluciones, \textbf{el resultado nunca es peor que el del Greedy mejorado} y se hereda su garantía de calidad $\frac{1}{2}$. El azar solo puede aportar mejoras sobre esa base.
+Los dos puntos de partida tienen un propósito: el Greedy con elemento crítico compara el Greedy puro contra el elemento crítico solo, y el mejor elemento solo tiene un beneficio al menos tan grande como el del elemento crítico. Si se parte de la mejor de ambas soluciones, \textbf{el resultado nunca es peor que el del Greedy mejorado} y se hereda su garantía de calidad $\frac{1}{2}$. El azar solo puede aportar mejoras sobre esa base.
 
 \subsubsection{Estructuras de Datos}
 \begin{itemize}
@@ -76,7 +76,7 @@ Los dos puntos de partida tienen un propósito: el Greedy con elemento crítico 
 Se justifica el uso del azar en este algoritmo con los siguientes puntos:
 
 \begin{enumerate}
-    \item \textbf{Romper la rigidez del Greedy.} El Greedy, al ser determinista, siempre construye la misma mochila a partir de la misma lista. Al elegir bases al azar se fuerza la inclusión de combinaciones de elementos que el Greedy nunca consideraría (por ejemplo, un elemento de peor relación $\frac{v_i}{w_i}$ que se ``acomoda'' mejor en el espacio restante). Es el mismo uso del azar que en clase para romper simetrías o evitar que una decisión fija arruine un caso particular.
+    \item \textbf{Romper la rigidez del Greedy.} El Greedy, al ser determinista, siempre construye la misma mochila a partir de la misma lista. Al elegir bases al azar se fuerza la inclusión de combinaciones de elementos que el Greedy nunca consideraría (por ejemplo, un elemento de peor relación $\frac{v_i}{w_i}$ que se ``acomoda'' mejor en el espacio restante).
 
     \item \textbf{Muestrear en vez de enumerar.} Sahni garantiza $\frac{k}{k+1}$ porque en algún momento evalúa la base correcta, pero para encontrarla recorre $O(n^k)$ bases. Muchas de ellas son equivalentes o inútiles. Sortear $T$ bases permite explorar el espacio en $O(T\cdot n)$, con $T$ elegido por el usuario, a cambio de que la garantía deje de ser segura y pase a ser \emph{probabilística}.
 
@@ -86,7 +86,7 @@ Se justifica el uso del azar en este algoritmo con los siguientes puntos:
     \]
     que decrece exponencialmente al aumentar $T$. Por ejemplo, para bases de un solo elemento ($k=1$, $p = \frac{1}{3n}$) con $T=5n$ intentos la probabilidad de no sortear una base buena específica es a lo sumo $e^{-5/3} \approx 19\%$; con $T = 15 n$ baja a $e^{-5} < 1\%$. Para bases de dos elementos $p$ es mucho más chica ($\approx \frac{2}{3n^2}$), por lo que ya no se puede asegurar nada con $T$ lineal en $n$, pero en la práctica hay muchas bases buenas, no solo una.
 
-    \item \textbf{Monte Carlo y no Las Vegas.} El algoritmo es Monte Carlo porque no existe una forma barata de verificar que la mochila encontrada es óptima, por lo que no se puede reintentar ``hasta acertar'' (como en N-Reinas). En cambio, se fija el tiempo de antemano (que es lo que se quiere de una heurística para un problema NP-Hard) y se acepta que la respuesta pueda ser subóptima. Esta es la característica de los algoritmos Monte Carlo: tiempo acotado y respuesta posiblemente incorrecta, con probabilidad que se puede reducir aumentando $T$.
+    \item \textbf{Monte Carlo y no Las Vegas.} El algoritmo es Monte Carlo porque no existe una forma barata de verificar que la mochila encontrada es óptima, por lo que no se puede reintentar ``hasta acertar''. En cambio, se fija el tiempo de antemano (que es lo que se quiere de una heurística para un problema NP-Hard) y se acepta que la respuesta pueda ser subóptima. Esta es la característica de los algoritmos Monte Carlo: tiempo acotado y respuesta posiblemente incorrecta, con probabilidad que se puede reducir aumentando $T$.
 \end{enumerate}
 
 \subsection{Seguimiento}
@@ -148,7 +148,7 @@ En comparación, la PD tradicional tiene tiempo y espacio $O(nW)$, y para $W=50n
 Se utilizaron las instancias aleatorias y correlacionadas de la \hyperref[sec:datos]{Sección \ref*{sec:datos}} con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200,\allowbreak 500,\allowbreak 1000\}$, $T = 5n$ y $k_{max}=3$. Cada instancia se ejecutó 10 veces con el algoritmo randomizado; el Greedy y la PD son deterministas y se ejecutaron una vez.
 
 \subsection{Comparación con Greedy y Programación Dinámica}
-Se compara con el \textbf{Greedy con elemento crítico} (Ejercicio 2 del TP1) y la \textbf{Programación Dinámica tradicional} (Ejercicio 3A del TP1), tanto en el resultado como en el tiempo.
+Se compara con el \textbf{Greedy con elemento crítico} y la \textbf{Programación Dinámica tradicional}, tanto en el resultado como en el tiempo.
 
 \input{tex/tabla_p3_valores}
 

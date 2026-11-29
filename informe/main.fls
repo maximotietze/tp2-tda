@@ -634,21 +634,6 @@ INPUT tex/concl_finales.tex
 INPUT ./logo.pdf
 INPUT ./logo.pdf
 INPUT ./logo.pdf
-INPUT ./tex/ejecucion.tex
-INPUT ./tex/ejecucion.tex
-INPUT ./tex/ejecucion.tex
-INPUT ./tex/ejecucion.tex
-INPUT tex/ejecucion.tex
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmtt9.tfm
-INPUT ./logo.pdf
-INPUT ./logo.pdf
-INPUT ./logo.pdf
 INPUT ./tex/uso_ia.tex
 INPUT ./tex/uso_ia.tex
 INPUT ./tex/uso_ia.tex
@@ -691,4 +676,3 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb
-INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb

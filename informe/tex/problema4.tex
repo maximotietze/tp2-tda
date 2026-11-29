@@ -11,11 +11,11 @@ En esta sección se comparan, en los rangos en que es posible, los tiempos de ej
 \hline
 Fuerza bruta & exacto & $O(2^n)$ & $n=25$ \\
 \hline
-Backtracking & exacto & $O(2^n)$ (peor caso, con poda) & $n=25$ \\
+Backtracking & exacto & $O(2^n)$ & $n=25$ \\
 \hline
 Greedy (con elemento crítico) & aprox. (garantía $\frac12$) & $O(n \log n)$ & $n=1000$ \\
 \hline
-Programación dinámica tradicional & exacto & $O(nW)$ (pseudopolinomial) & $n=1000$ \\
+Programación dinámica tradicional & exacto & $O(nW)$ & $n=1000$ \\
 \hline
 Programación lineal entera (PuLP/CBC) & exacto & según el solver & $n=1000$ \\
 \hline
@@ -88,7 +88,7 @@ Los tiempos permiten distinguir tres rangos de tamaño:
 
     \item \textbf{Esquema de aproximación con $\varepsilon=0{,}5$ (aprox. 2).} Es el aproximado más lento: $O(n^3/\varepsilon)$ en tiempo y memoria. En estas instancias, es $10$ veces más lento que la PD para $n=200$ ($1{,}96$ s contra $0{,}19$ s). Su ventaja es que no depende de $W$, lo que sólo resulta útil con capacidades y pesos muy grandes, que no son el caso de estas instancias.
 
-    \item \textbf{Randomizado.} Con $T=5n$ crece como $O(n^2)$ y queda en un punto intermedio: para $n=200$ es unas $18$ veces más rápido que Sahni con $k=2$ y unas $170$ veces más rápido que el esquema de aproximación, aunque del orden de mil veces más lento que el Greedy. Para $n=1000$ tarda $0{,}27$ s, frente a $5$ s de la PD. Es el aproximado más escalable de los tres propuestos en este TP.
+    \item \textbf{Randomizado.} Con $T=5n$ crece como $O(n^2)$ y queda en un punto intermedio: para $n=200$ es unas $18$ veces más rápido que Sahni con $k=2$ y unas $170$ veces más rápido que el esquema de aproximación, aunque del orden de mil veces más lento que el Greedy. Para $n=1000$ tarda $0{,}27$ s, frente a $5$ s de la PD.
 \end{itemize}
 
 \subsection{Calidad de las soluciones y cotas}
