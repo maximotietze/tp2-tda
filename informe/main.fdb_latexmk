@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795983729.83445 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795983737.60368 2
+["pdflatex"] 1795983981.07242 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795983988.75809 0
   "/etc/texmf/web2c/texmf.cnf" 1793882194.26563 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/tietze/Escritorio/tp2-tda/informe/main.tex" 1795980939.489 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -243,14 +243,14 @@
   "graficos/paso_4(P1).png" 1795983680.81344 592796 f75b8ec7c98f5b1bd0aee4477942a274 ""
   "graficos/paso_5(P1).png" 1795983692.61933 327057 a30c259f8b202e8cce7a554a644cec54 ""
   "logo.pdf" 1795972082.99375 57468 0e0849447e7d931990de082cf2710674 ""
-  "main.atfi" 1795983737.24888 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
-  "main.aux" 1795983737.24688 17543 f03132487cc5629ce3344b2cca6acf10 "pdflatex"
-  "main.out" 1795983737.24888 8243 9783f9e30aee1c470090f10d295ce56c "pdflatex"
+  "main.atfi" 1795983988.52733 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
+  "main.aux" 1795983988.52433 17543 cfdd3f05ab06b5d90e904ad1f5aed617 "pdflatex"
+  "main.out" 1795983988.52733 8243 9783f9e30aee1c470090f10d295ce56c "pdflatex"
   "main.tex" 1795980939.489 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
-  "main.toc" 1795983737.24888 4450 8525eaedc736fc2f8cf64fb9e8afd294 "pdflatex"
+  "main.toc" 1795983988.52733 4450 64b177e97bd9877cf7bc31fe6eebc965 "pdflatex"
   "tex/concl_finales.tex" 1795972082.99475 3047 e4344096da05d7ce6541c69071b8adbd ""
   "tex/introduccion.tex" 1795972082.99475 5685 16c1a236a4c7cd90527d82b593f3b3f2 ""
-  "tex/problema1.tex" 1795983733.37492 17709 7d7c208c9df65f35d0afa06e69439ff3 ""
+  "tex/problema1.tex" 1795983972.98649 17719 3a7b2531f2f5b3b109e0dfea44ae7d75 ""
   "tex/problema2.tex" 1795980257.81719 14967 dfcc862b437d452a8952b5c3d094378d ""
   "tex/problema3.tex" 1795981806.75148 14537 6dd77d4c837a4645f20b02a908929322 ""
   "tex/problema4.tex" 1795982236.22477 11746 c641cbab30c116e7b9acc6f8501d9802 ""
