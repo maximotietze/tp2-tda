@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.5)  29 NOV 2026 15:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.5)  29 NOV 2026 16:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1102,7 +1102,7 @@ l.72 \newpage
              ] (./tex/problema2.tex
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 41.
+Package pdftex.def Info: logo.pdf  used on input line 42.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1153,10 +1153,10 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.9}) has 
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.172     \item \textbf
-                       {Preparación:} filtrar, calcular $v_{max}$ y reescal...] (./tex/tabla_p2_desvios.tex
+                       {Preparación:} filtrar, calcular $v_{max}$ y reescal...]
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 29.
+Package pdftex.def Info: logo.pdf  used on input line 204.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1166,15 +1166,15 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[16]) (./tex/tabla_p2_tiempos.tex)
+[16] (./tex/tabla_p2_desvios.tex) (./tex/tabla_p2_tiempos.tex)
 <graficos/grafico_aprox_epsilon.png, id=550, 794.97pt x 289.08pt>
 File: graficos/grafico_aprox_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_epsilon.png>
-Package pdftex.def Info: graficos/grafico_aprox_epsilon.png  used on input line 216.
+Package pdftex.def Info: graficos/grafico_aprox_epsilon.png  used on input line 220.
 (pdftex.def)             Requested size: 426.79135pt x 155.20102pt.
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 220.
+Package pdftex.def Info: logo.pdf  used on input line 224.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1188,21 +1188,21 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{table.10}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.220 
+l.224 
       
 pdfTeX warning (ext4): destination with the same identifier (name{table.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.220 
+l.224 
       ]
 <graficos/grafico_aprox_inv_epsilon.png, id=558, 433.62pt x 289.08pt>
 File: graficos/grafico_aprox_inv_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_inv_epsilon.png>
-Package pdftex.def Info: graficos/grafico_aprox_inv_epsilon.png  used on input line 223.
+Package pdftex.def Info: graficos/grafico_aprox_inv_epsilon.png  used on input line 227.
 (pdftex.def)             Requested size: 234.73654pt x 156.49344pt.
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 237.
+Package pdftex.def Info: logo.pdf  used on input line 241.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1216,12 +1216,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.237 \end{itemize}
+l.241 \end{itemize}
                    
 pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.237 \end{itemize}
+l.241 \end{itemize}
                     <./graficos/grafico_aprox_epsilon.png> <./graficos/grafico_aprox_inv_epsilon.png>])
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
@@ -1587,15 +1587,15 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 579BD9DBE69045257D2F54697EF49C81;8189.
  ) 
 Here is how much of TeX's memory you used:
- 30648 strings out of 474222
- 564746 string characters out of 5748733
+ 30646 strings out of 474222
+ 564716 string characters out of 5748733
  2256975 words of memory out of 5000000
- 52013 multiletter control sequences out of 15000+600000
+ 52011 multiletter control sequences out of 15000+600000
  567654 words of font info for 73 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  103i,16n,107p,903b,2257s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on main.pdf (36 pages, 1115885 bytes).
+Output written on main.pdf (36 pages, 1114735 bytes).
 PDF statistics:
  894 PDF objects out of 1000 (max. 8388607)
  753 compressed objects within 8 object streams

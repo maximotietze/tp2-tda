@@ -479,14 +479,14 @@ INPUT ./logo.pdf
 INPUT ./logo.pdf
 INPUT ./logo.pdf
 INPUT ./logo.pdf
+INPUT ./logo.pdf
+INPUT ./logo.pdf
+INPUT ./logo.pdf
 INPUT ./tex/tabla_p2_desvios.tex
 INPUT ./tex/tabla_p2_desvios.tex
 INPUT ./tex/tabla_p2_desvios.tex
 INPUT ./tex/tabla_p2_desvios.tex
 INPUT tex/tabla_p2_desvios.tex
-INPUT ./logo.pdf
-INPUT ./logo.pdf
-INPUT ./logo.pdf
 INPUT ./tex/tabla_p2_tiempos.tex
 INPUT ./tex/tabla_p2_tiempos.tex
 INPUT ./tex/tabla_p2_tiempos.tex

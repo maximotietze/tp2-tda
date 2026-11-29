@@ -13,7 +13,7 @@ Como los pesos no se modifican, \textbf{la solución obtenida siempre es válida
 \subsection{Supuestos}
 Además de los supuestos generales de la \hyperref[sec:supuestos]{Sección \ref*{sec:supuestos}}:
 \begin{itemize}
-    \item $\varepsilon > 0$ se pasa por parámetro. La garantía que se demuestra a continuación vale para $0 < \varepsilon \le 1$, que es el rango utilizado (en clase se pide además que $1/\varepsilon$ sea entero, pero el programa acepta cualquier valor).
+    \item $\varepsilon > 0$ se pasa por parámetro. La garantía que se demuestra a continuación vale para $0 < \varepsilon \le 1$, que es el rango utilizado.
     \item Todos los elementos que quedan después del filtro entran solos en la mochila, por lo que $v_{max}$ corresponde a un elemento que puede estar en una solución.
     \item Si ningún elemento entra solo, el algoritmo devuelve la solución vacía.
 \end{itemize}
@@ -182,15 +182,19 @@ El \textbf{espacio} está dominado por la matriz \texttt{OPT}, también $O(n^3/\
 Para un $\varepsilon$ fijo la complejidad es polinomial en $n$. Más aún, es polinomial en $1/\varepsilon$, por lo que se trata de un \textbf{esquema de aproximación completamente polinomial}. El costo de la precisión se paga en el tiempo y la memoria: reducir $\varepsilon$ a la décima parte multiplica por $10$ ambos. Notar además que la complejidad \textbf{no depende de $W$}, a diferencia de la PD tradicional $O(nW)$.
 
 \subsection{Garantía de calidad}
-Sea $S$ la solución del algoritmo (óptima para los beneficios $\tilde{v}_i$), $S^*$ una solución óptima para los beneficios originales y $v(X)=\sum_{i \in X} v_i$. Como el redondeo es hacia arriba, $v_i \le \tilde{v}_i b < v_i + b$ para todo $i$. Entonces:
+Sea $S^*$ una solución óptima para los beneficios originales y $S$ la solución obtenida por el algoritmo, la cual es óptima para los valores reescalados $\tilde{v}_i$ (donde $v_i \le \tilde{v}_i \le v_i + b$). Por optimalidad de $S$ sobre los beneficios modificados, se cumple que:
 \[
-v(S^*) \le \sum_{i\in S^*} \tilde{v}_i b \le \sum_{i\in S} \tilde{v}_i b < v(S) + n b = v(S) + \frac{\varepsilon}{2} v_{max}
+\sum_{i\in S} \tilde{v}_i \ge \sum_{i\in S^*} \tilde{v}_i
 \]
-donde la segunda desigualdad vale porque $S$ es óptima para los beneficios redondeados. Por otro lado, el elemento de mayor beneficio solo es una solución válida, así que $\sum_{i\in S}\tilde{v}_i b \ge \tilde{v}_{max} b \ge v_{max}$, y entonces $v(S) > v_{max} - nb = v_{max}\left(1-\frac{\varepsilon}{2}\right)$. Reemplazando $v_{max}$:
+A partir de esto, podemos acotar el valor de la solución óptima de la siguiente manera:
 \[
-OPT < v(S)\left(1 + \frac{\varepsilon/2}{1-\varepsilon/2}\right) = \frac{v(S)}{1-\varepsilon/2} \le (1+\varepsilon)\, v(S) \qquad (0<\varepsilon \le 1)
+\sum_{i\in S^*} v_i \le \sum_{i\in S^*} \tilde{v}_i \le \sum_{i\in S} \tilde{v}_i \le \sum_{i\in S} (v_i + b) \le nb + \sum_{i\in S} v_i
 \]
-Es decir, $OPT \le (1+\varepsilon)\,v(S)$, y la solución se aleja del óptimo a lo sumo un $\frac{\varepsilon}{1+\varepsilon}$ del valor óptimo (por ejemplo $50\%$ para $\varepsilon=1$, $33{,}3\%$ para $\varepsilon=0{,}5$ y $9{,}1\%$ para $\varepsilon=0{,}1$). Se verificó esta cota comparando contra fuerza bruta en miles de instancias chicas aleatorias.
+Esto indica que la solución obtenida $S$ se encuentra, a lo sumo, a una distancia aditiva de $nb$ por debajo de la solución óptima. Eligiendo adecuadamente el factor de escala $b$ en función de $\varepsilon$, se obtiene la garantía multiplicativa:
+\[
+\sum_{i\in S^*} v_i \le \sum_{i\in S} v_i + nb \le (1+\varepsilon) \sum_{i\in S} v_i
+\]
+quedando $\varepsilon$ como el factor de desvío de la solución obtenida respecto de la óptima (es decir, el desvío porcentual respecto al óptimo es a lo sumo $\frac{\varepsilon}{1+\varepsilon}$, equivalente a $50\%$ para $\varepsilon=1$, $33{,}3\%$ para $\varepsilon=0{,}5$ y $9{,}1\%$ para $\varepsilon=0{,}1$). Se verificó esta cota comparando contra fuerza bruta en miles de instancias chicas aleatorias.
 
 \subsection{Set de datos}
 Se utilizaron instancias aleatorias y correlacionadas (\hyperref[sec:datos]{Sección \ref*{sec:datos}}) con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200\}$ y $\varepsilon \in \{1,\ 0{,}5,\ 0{,}25,\ 0{,}1\}$, es decir, diez instancias, cada una resuelta con los cuatro valores de $\varepsilon$ (40 ejecuciones en total). No se pasó de $n=200$ porque la matriz \texttt{OPT} crece como $n^3/\varepsilon$: con $n=200$ y $\varepsilon=0{,}1$ ya tiene decenas de millones de celdas y el programa tarda más de 10 segundos.
