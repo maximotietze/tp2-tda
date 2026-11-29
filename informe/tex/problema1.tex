@@ -120,64 +120,105 @@ Para el seguimiento se utiliza la siguiente instancia con $k = 2$:
 \[
 Elementos = \{(4,7), (6,11), (2,6), (5,10)\} \quad W = 10
 \]
-Ordenados por $\frac{v_i}{w_i}$, la lista \texttt{ordenados} queda (entre paréntesis, la posición y la relación):
-\[
-(2,6)_{[0]}: 3{,}00 \;>\; (5,10)_{[1]}: 2{,}00 \;>\; (6,11)_{[2]}: 1{,}83 \;>\; (4,7)_{[3]}: 1{,}75
-\]
-La solución óptima es $\{(6,11), (4,7)\}$ con beneficio $18$. La siguiente tabla muestra las bases en el orden en que las evalúa el algoritmo (recorrido en profundidad):
+Primero se ordenan los elementos por $\frac{v_i}{w_i}$ y cada uno queda identificado por su posición en la
+lista \texttt{ordenados}:
 
-\begin{table}[H]
+\begin{figure}[H]
 \centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{|c|l|l|c|c|c|}
-\hline
-\textbf{\#} & \textbf{Base} & \textbf{Completado con Greedy} & \textbf{Peso} & \textbf{Benef.} & \textbf{Mejor} \\
-\hline
-1 & $\{\}$ & agrega $(2,6)$ y $(5,10)$ & 7 & 16 & \textbf{16} \\
-\hline
-2 & $\{(2,6)\}$ & agrega $(5,10)$ & 7 & 16 & 16 \\
-\hline
-3 & $\{(2,6),(5,10)\}$ & no entra nada más & 7 & 16 & 16 \\
-\hline
-4 & $\{(2,6),(6,11)\}$ & no entra nada más (con $(5,10)$ pesaría 13) & 8 & 17 & \textbf{17} \\
-\hline
-5 & $\{(2,6),(4,7)\}$ & no entra nada más & 6 & 13 & 17 \\
-\hline
-6 & $\{(5,10)\}$ & agrega $(2,6)$ & 7 & 16 & 17 \\
-\hline
-7 & $\{(5,10),(4,7)\}$ & no entra nada más & 9 & 17 & 17 \\
-\hline
-8 & $\{(6,11)\}$ & agrega $(2,6)$ & 8 & 17 & 17 \\
-\hline
-9 & $\{(6,11),(4,7)\}$ & mochila llena & 10 & 18 & \textbf{18} \\
-\hline
-10 & $\{(4,7)\}$ & agrega $(2,6)$ & 6 & 13 & 18 \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\caption{Seguimiento del algoritmo de Sahni con $k=2$.}
-\label{tab:seg-sahni}
-\end{table}
+\includegraphics[width=1.0]{graficos/lista_ordenada(P1).png}
+\end{figure}
 
-La única base de dos elementos que no se evalúa es $\{(5,10),(6,11)\}$: pesa $11 > W$ y se descarta porque \texttt{peso\_base + peso\_i} supera a $W$. Las bases de tres elementos no se generan porque superan el tamaño $k=2$.
+El algoritmo evalúa las bases (subconjuntos de a lo sumo $k=2$ elementos) con un recorrido en profundidad. Se genera cada base (mediante backtracking) y después Greedy la completa con los elementos que van entrando, recorriendo la lista en orden.
 
-Resultado: el algoritmo devuelve $\{(6,11),(4,7)\}$ con beneficio $18$, que es el óptimo. Para comparar con otros valores de $k$:
+\subsubsection*{Paso 1: base vacía}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_1(P1).png}
+\end{figure}
+
+Con la base vacía Greedy agrega $(2,6)$ y $(5,10)$ (peso $7$). Después, $(6,11)$ no entra porque $7+6=13>10$ y $(4,7)$ tampoco porque $7+4=11>10$. Beneficio $16$, que pasa a ser el mejor.
+
+\subsubsection*{Paso 2: bases que empiezan con $(2,6)$}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_2(P1).png}
+\end{figure}
+
 \begin{itemize}
-    \item $k=0$ (Greedy puro, fila 1): beneficio $16$.
-    \item $k=1$ (filas 1, 2, 6, 8 y 10): beneficio $17$, con $\{(6,11),(2,6)\}$.
-    \item $k=2$: beneficio $18$.
+    \item \textbf{\#2} $\{(2,6)\}$: Greedy agrega $(5,10)$ y llega al mismo resultado que antes, $16$.
+    \item \textbf{\#3} $\{(2,6),(5,10)\}$: la base ya pesa $7$ y no entra nada más. Beneficio $16$.
+    \item \textbf{\#4} $\{(2,6),(6,11)\}$: peso $8$; $(5,10)$ ya no entra (pesaría $13$). Beneficio $17$, que \textbf{mejora} el mejor.
+    \item \textbf{\#5} $\{(2,6),(4,7)\}$: peso $6$ y no entra nada más (con $(5,10)$ pesaría $11$). Beneficio $13$.
 \end{itemize}
-El Greedy se queda con $(2,6)$ y $(5,10)$ por su buena relación beneficio/peso y deja 3 unidades de capacidad sin usar. Sahni lo corrige al forzar la base $\{(6,11),(4,7)\}$, que el Greedy por sí solo nunca elegiría.
 
-\subsubsection*{Seguimiento de las cotas} Con la misma instancia, los elementos $(2,6)$ y $(5,10)$ entran (peso $7$, beneficio $\bar{p}=16$), y el elemento crítico es $(6,11)$, con capacidad restante $\bar{c} = 10 - 7 = 3$.
+\subsubsection*{Paso 3: bases que empiezan con $(5,10)$}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_3(P1).png}
+\end{figure}
+
+La base \textbf{\#6} $\{(5,10)\}$ se completa con $(2,6)$ y da $16$. La base $\{(5,10),(6,11)\}$ pesa $11>W$, por lo que se descarta sin completarla (en rojo). La base \textbf{\#7} $\{(5,10),(4,7)\}$ pesa $9$ y da $17$, que empata con el mejor sin superarlo.
+
+\subsubsection*{Paso 4: bases que empiezan con $(6,11)$}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_4(P1).png}
+\end{figure}
+
+La base \textbf{\#8} $\{(6,11)\}$ se completa con $(2,6)$ (peso $8$, beneficio $17$). La base \textbf{\#9} $\{(6,11),(4,7)\}$ llena la mochila exactamente (peso $10$) y da beneficio $18$: es el \textbf{nuevo mejor}. Es la combinación que Greedy nunca elegiría por sí solo.
+
+\subsubsection*{Paso 5: base que empieza con $(4,7)$}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_5(P1).png}
+\end{figure}
+
+La base \textbf{\#10} $\{(4,7)\}$ se completa con $(2,6)$: peso $6$ y beneficio $13$. Como no quedan más bases, termina.
+
+\subsubsection*{Árbol completo}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/arbol_completo(P1).png}
+\end{figure}
+
+\textbf{Resultado:} $\{(6,11),(4,7)\}$ con beneficio $18$, que es el óptimo. Para comparar con otros valores de $k$: $k=0$ (Greedy puro, base \#1) da $16$; $k=1$ (bases \#1, \#2, \#6, \#8 y \#10) da $17$ con $\{(6,11),(2,6)\}$; y $k=2$ da $18$.
+
+
+
+
+
+\subsubsection*{Seguimiento de las cotas}
+Con la misma instancia, $(2,6)$ y $(5,10)$ entran (peso $7$, $\bar{p}=16$) y el elemento crítico es $(6,11)$, con capacidad restante $\bar{c}=10-7=3$.
+
+\paragraph{Relajación lineal.} 
+Se permite fraccionar el crítico: de sus $6$ unidades entran $3$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/cota_de_relajacion(P1).png}
+\end{figure}
+
+\[
+U_{RL} = 16 + 3 \cdot \frac{11}{6} = 21{,}5
+\]
+
+\paragraph{Martello y Toth.} 
+Se prueban las dos alternativas posibles para el crítico, trabajando con enteros.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/cota_martello_toth.png}
+\caption{Las dos alternativas de la cota de Martello y Toth.}
+\end{figure}
+
 \begin{itemize}
-    \item \textbf{Relajación lineal:} $16 + 3 \cdot \frac{11}{6} = 21{,}5$.
-    \item \textbf{Martello y Toth:}
-    $U_0 = 16 + \floor*{3 \cdot \frac{7}{4}} = 16 + 5 = 21$ \quad y \quad
-    $U_1 = 16 + 11 + \floor*{(3-6)\cdot\frac{10}{5}} = 27 - 6 = 21$. Entonces $U_{MT} = 21$.
+    \item \textbf{No se incluye el crítico:} la capacidad restante ($3$) se llena con la relación del elemento siguiente, $(4,7)$: $U_0 = 16 + \floor*{3 \cdot \frac{7}{4}} = 16 + 5 = 21$.
+    \item \textbf{Se incluye el crítico:} sobran $3$ unidades de peso, que se descuentan con la relación del elemento anterior, $(5,10)$: $U_1 = 16 + 11 + \floor*{(3-6)\cdot\frac{10}{5}} = 27 - 6 = 21$.
 \end{itemize}
-Se verifica $18 \le 21 \le 21{,}5$: el óptimo queda por debajo de ambas cotas, y la de Martello y Toth es más ajustada.
+Entonces $U_{MT} = \max(U_0, U_1) = 21$.
+
+\subsubsection*{Comparación de los valores}
+
+Se verifica $16 \le 17 \le 18 = OPT \le 21 \le 21{,}5$: el óptimo queda entre las soluciones de Sahni y las cotas, y la de Martello y Toth es más ajustada que la relajación lineal.
+
 
 \subsection{Análisis de complejidad}
 Sea $n$ la cantidad de elementos y $k$ el parámetro de Sahni (que se considera una constante chica).
