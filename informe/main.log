@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.5)  29 NOV 2026 17:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.5)  29 NOV 2026 20:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -885,7 +885,7 @@ Package translations Info: loading dictionary `translations-basic-dictionary' fo
 LaTeX Info: Redefining \. on input line 60.
 LaTeX Info: Redefining \% on input line 60.
 \c@lstlisting=\count372
-<logo.pdf, id=212, 186.2157pt x 186.2157pt>
+<logo.pdf, id=228, 186.2157pt x 186.2157pt>
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 61.
@@ -1000,12 +1000,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 [7]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 112.
-<graficos/lista_ordenada(P1).png, id=436, 3267.20625pt x 503.8825pt>
+<graficos/lista_ordenada(P1).png, id=456, 3267.20625pt x 503.8825pt>
 File: graficos/lista_ordenada(P1).png Graphic file (type png)
 <use graficos/lista_ordenada(P1).png>
 Package pdftex.def Info: graficos/lista_ordenada(P1).png  used on input line 128.
 (pdftex.def)             Requested size: 426.79135pt x 65.81456pt.
-<graficos/paso_1(P1).png, id=437, 6414.96625pt x 1040.88875pt>
+<graficos/paso_1(P1).png, id=457, 6414.96625pt x 1040.88875pt>
 File: graficos/paso_1(P1).png Graphic file (type png)
 <use graficos/paso_1(P1).png>
 Package pdftex.def Info: graficos/paso_1(P1).png  used on input line 136.
@@ -1023,12 +1023,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [8 <./graficos/lista_ordenada(P1).png>]
-<graficos/paso_2(P1).png, id=456, 7091.49374pt x 3301.33376pt>
+<graficos/paso_2(P1).png, id=477, 7091.49374pt x 3301.33376pt>
 File: graficos/paso_2(P1).png Graphic file (type png)
 <use graficos/paso_2(P1).png>
 Package pdftex.def Info: graficos/paso_2(P1).png  used on input line 144.
 (pdftex.def)             Requested size: 426.79135pt x 198.67596pt.
-<graficos/paso_3(P1).png, id=457, 7090.49pt x 2633.84pt>
+<graficos/paso_3(P1).png, id=478, 7090.49pt x 2633.84pt>
 File: graficos/paso_3(P1).png Graphic file (type png)
 <use graficos/paso_3(P1).png>
 Package pdftex.def Info: graficos/paso_3(P1).png  used on input line 157.
@@ -1046,17 +1046,17 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [9 <./graficos/paso_1(P1).png> <./graficos/paso_2(P1).png>]
-<graficos/paso_4(P1).png, id=464, 7064.3925pt x 1827.82875pt>
+<graficos/paso_4(P1).png, id=485, 7064.3925pt x 1827.82875pt>
 File: graficos/paso_4(P1).png Graphic file (type png)
 <use graficos/paso_4(P1).png>
 Package pdftex.def Info: graficos/paso_4(P1).png  used on input line 165.
 (pdftex.def)             Requested size: 426.79135pt x 110.41803pt.
-<graficos/paso_5(P1).png, id=465, 7061.38126pt x 1037.8775pt>
+<graficos/paso_5(P1).png, id=486, 7061.38126pt x 1037.8775pt>
 File: graficos/paso_5(P1).png Graphic file (type png)
 <use graficos/paso_5(P1).png>
 Package pdftex.def Info: graficos/paso_5(P1).png  used on input line 173.
 (pdftex.def)             Requested size: 426.79135pt x 62.72922pt.
-<graficos/arbol_completo(P1).png, id=466, 7904.53125pt x 3216.015pt>
+<graficos/arbol_completo(P1).png, id=487, 7904.53125pt x 3216.015pt>
 File: graficos/arbol_completo(P1).png Graphic file (type png)
 <use graficos/arbol_completo(P1).png>
 Package pdftex.def Info: graficos/arbol_completo(P1).png  used on input line 181.
@@ -1078,12 +1078,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
 (hyperref)                than one, level fixed on input line 193.
 
-<graficos/cota_de_relajacion(P1).png, id=475, 3849.38126pt x 879.285pt>
+<graficos/cota_de_relajacion(P1).png, id=495, 3849.38126pt x 879.285pt>
 File: graficos/cota_de_relajacion(P1).png Graphic file (type png)
 <use graficos/cota_de_relajacion(P1).png>
 Package pdftex.def Info: graficos/cota_de_relajacion(P1).png  used on input line 197.
 (pdftex.def)             Requested size: 426.79135pt x 97.4864pt.
-<graficos/cota_martello_toth.png, id=476, 4508.845pt x 2317.65875pt>
+<graficos/cota_martello_toth.png, id=496, 4508.845pt x 2317.65875pt>
 File: graficos/cota_martello_toth.png Graphic file (type png)
 <use graficos/cota_martello_toth.png>
 Package pdftex.def Info: graficos/cota_martello_toth.png  used on input line 208.
@@ -1118,7 +1118,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has
                                                   \__shipout_drop_firstpage_...
 l.232 \end{enumerate}
                       <./graficos/cota_martello_toth.png>] (./tex/tabla_p1_tiempos.tex)
-<graficos/grafico_sahni.png, id=493, 794.97pt x 289.08pt>
+<graficos/grafico_sahni.png, id=513, 794.97pt x 289.08pt>
 File: graficos/grafico_sahni.png Graphic file (type png)
 <use graficos/grafico_sahni.png>
 Package pdftex.def Info: graficos/grafico_sahni.png  used on input line 258.
@@ -1254,7 +1254,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [19] (./tex/tabla_p2_desvios.tex) (./tex/tabla_p2_tiempos.tex)
-<graficos/grafico_aprox_epsilon.png, id=587, 794.97pt x 289.08pt>
+<graficos/grafico_aprox_epsilon.png, id=607, 794.97pt x 289.08pt>
 File: graficos/grafico_aprox_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_epsilon.png>
 Package pdftex.def Info: graficos/grafico_aprox_epsilon.png  used on input line 220.
@@ -1282,7 +1282,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.10}) has
                                                   \__shipout_drop_firstpage_...
 l.224 
       ]
-<graficos/grafico_aprox_inv_epsilon.png, id=594, 433.62pt x 289.08pt>
+<graficos/grafico_aprox_inv_epsilon.png, id=614, 433.62pt x 289.08pt>
 File: graficos/grafico_aprox_inv_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_inv_epsilon.png>
 Package pdftex.def Info: graficos/grafico_aprox_inv_epsilon.png  used on input line 227.
@@ -1352,9 +1352,19 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [24]
+<graficos/preparacion(P3).png, id=681, 4776.84625pt x 2742.245pt>
+File: graficos/preparacion(P3).png Graphic file (type png)
+<use graficos/preparacion(P3).png>
+Package pdftex.def Info: graficos/preparacion(P3).png  used on input line 105.
+(pdftex.def)             Requested size: 426.79135pt x 244.99214pt.
+<graficos/Intentos_azar(P3).png, id=682, 4927.40875pt x 3642.60875pt>
+File: graficos/Intentos_azar(P3).png Graphic file (type png)
+<use graficos/Intentos_azar(P3).png>
+Package pdftex.def Info: graficos/Intentos_azar(P3).png  used on input line 117.
+(pdftex.def)             Requested size: 426.79135pt x 315.48152pt.
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 135.
+Package pdftex.def Info: logo.pdf  used on input line 120.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1365,14 +1375,19 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [25
-pdfTeX warning (ext4): destination with the same identifier (name{table.11}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.135     \item \textbf
-                       {Cada intento:} sortear $k$ y la base cuesta $O(k_{ma...] (./tex/tabla_p3_valores.tex)
+l.120 \end{figure}
+                   <./graficos/preparacion(P3).png>]
+<graficos/descarte(P3).png, id=692, 3140.73375pt x 1047.915pt>
+File: graficos/descarte(P3).png Graphic file (type png)
+<use graficos/descarte(P3).png>
+Package pdftex.def Info: graficos/descarte(P3).png  used on input line 133.
+(pdftex.def)             Requested size: 384.1096pt x 128.15884pt.
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 158.
+Package pdftex.def Info: logo.pdf  used on input line 137.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1383,19 +1398,24 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [26
-pdfTeX warning (ext4): destination with the same identifier (name{table.12}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.158     \item E
-                 n las \textbf{instancias correlacionadas}, que son las dif�...] (./tex/tabla_p3_tiempos.tex)
-<graficos/grafico_randomizado.png, id=678, 794.97pt x 289.08pt>
-File: graficos/grafico_randomizado.png Graphic file (type png)
-<use graficos/grafico_randomizado.png>
-Package pdftex.def Info: graficos/grafico_randomizado.png  used on input line 167.
-(pdftex.def)             Requested size: 426.79135pt x 155.20102pt.
+l.137 
+       <./graficos/Intentos_azar(P3).png>]
+<graficos/evolucion_beneficio(P3).png, id=699, 4957.52126pt x 1198.4775pt>
+File: graficos/evolucion_beneficio(P3).png Graphic file (type png)
+<use graficos/evolucion_beneficio(P3).png>
+Package pdftex.def Info: graficos/evolucion_beneficio(P3).png  used on input line 142.
+(pdftex.def)             Requested size: 384.1096pt x 92.84447pt.
+<graficos/instancia_grande(P3).png, id=700, 6472.18pt x 997.7275pt>
+File: graficos/instancia_grande(P3).png Graphic file (type png)
+<use graficos/instancia_grande(P3).png>
+Package pdftex.def Info: graficos/instancia_grande(P3).png  used on input line 156.
+(pdftex.def)             Requested size: 426.79135pt x 65.78322pt.
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 171.
+Package pdftex.def Info: logo.pdf  used on input line 168.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1406,11 +1426,80 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [27
-pdfTeX warning (ext4): destination with the same identifier (name{table.13}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.171 
-      ])
+l.168     \item \textbf
+                       {Preparación:} filtrar $O(n)$ y ordenar $O(n \log n)$.
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.168     \item \textbf
+                       {Preparación:} filtrar $O(n)$ y ordenar $O(n \log n)$.
+pdfTeX warning (ext4): destination with the same identifier (name{figure.9}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.168     \item \textbf
+                       {Preparación:} filtrar $O(n)$ y ordenar $O(n \log n)$. <./graficos/descarte(P3).png> <./graficos/evolucion_beneficio(P3).png> <./graficos/instancia_grande(P3).png>] (./tex/tabla_p3_valores.tex)
+File: logo.pdf Graphic file (type pdf)
+<use logo.pdf>
+Package pdftex.def Info: logo.pdf  used on input line 189.
+(pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
+
+
+Package fancyhdr Warning: \headheight is too small (27.0pt): 
+(fancyhdr)                Make it at least 46.27916pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.27916pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+(fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
+
+[28] (./tex/tabla_p3_tiempos.tex)
+File: logo.pdf Graphic file (type pdf)
+<use logo.pdf>
+Package pdftex.def Info: logo.pdf  used on input line 199.
+(pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
+
+
+Package fancyhdr Warning: \headheight is too small (27.0pt): 
+(fancyhdr)                Make it at least 46.27916pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.27916pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+(fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
+
+[29
+pdfTeX warning (ext4): destination with the same identifier (name{table.11}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.199 
+      ]
+<graficos/grafico_randomizado.png, id=725, 794.97pt x 289.08pt>
+File: graficos/grafico_randomizado.png Graphic file (type png)
+<use graficos/grafico_randomizado.png>
+Package pdftex.def Info: graficos/grafico_randomizado.png  used on input line 202.
+(pdftex.def)             Requested size: 426.79135pt x 155.20102pt.
+File: logo.pdf Graphic file (type pdf)
+<use logo.pdf>
+Package pdftex.def Info: logo.pdf  used on input line 219.
+(pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
+
+
+Package fancyhdr Warning: \headheight is too small (27.0pt): 
+(fancyhdr)                Make it at least 46.27916pt, for example:
+(fancyhdr)                \setlength{\headheight}{46.27916pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+(fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
+
+[30
+pdfTeX warning (ext4): destination with the same identifier (name{table.12}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.219     \item E
+                 l azar aporta valor sobre todo en las instancias donde el G...
+pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.219     \item E
+                 l azar aporta valor sobre todo en las instancias donde el G... <./graficos/grafico_randomizado.png>])
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 76.
@@ -1423,12 +1512,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[28
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.76 \newpage
-              <./graficos/grafico_randomizado.png>] (./tex/problema4.tex (./tex/tabla_p4_tiempos_aleatoria1.tex) (./tex/tabla_p4_tiempos_aleatoria2.tex) (./tex/tabla_p4_tiempos_correlacionada1.tex
+[31] (./tex/problema4.tex (./tex/tabla_p4_tiempos_aleatoria1.tex) (./tex/tabla_p4_tiempos_aleatoria2.tex) (./tex/tabla_p4_tiempos_correlacionada1.tex
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 37.
@@ -1441,13 +1525,13 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[29
-pdfTeX warning (ext4): destination with the same identifier (name{table.14}) has been already used, duplicate ignored
+[32
+pdfTeX warning (ext4): destination with the same identifier (name{table.13}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.37 \end{table}
                 
-pdfTeX warning (ext4): destination with the same identifier (name{table.15}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{table.14}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.37 \end{table}
@@ -1464,7 +1548,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[30
+[33
+pdfTeX warning (ext4): destination with the same identifier (name{table.15}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.47 \end{itemize}
+                  
 pdfTeX warning (ext4): destination with the same identifier (name{table.16}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
@@ -1474,23 +1563,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.17}) has
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.47 \end{itemize}
-                  
-pdfTeX warning (ext4): destination with the same identifier (name{table.18}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.47 \end{itemize}
                   ]
-<graficos/grafico_comparacion_chico_aleatoria.png, id=709, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_chico_aleatoria.png, id=756, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_chico_aleatoria.png Graphic file (type png)
 <use graficos/grafico_comparacion_chico_aleatoria.png>
 Package pdftex.def Info: graficos/grafico_comparacion_chico_aleatoria.png  used on input line 51.
 (pdftex.def)             Requested size: 362.77525pt x 233.21672pt.
-<graficos/grafico_comparacion_grande_aleatoria.png, id=710, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_grande_aleatoria.png, id=757, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_grande_aleatoria.png Graphic file (type png)
 <use graficos/grafico_comparacion_grande_aleatoria.png>
 Package pdftex.def Info: graficos/grafico_comparacion_grande_aleatoria.png  used on input line 58.
 (pdftex.def)             Requested size: 362.77525pt x 233.21672pt.
-<graficos/grafico_comparacion_chico_correlacionada.png, id=711, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_chico_correlacionada.png, id=758, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_chico_correlacionada.png Graphic file (type png)
 <use graficos/grafico_comparacion_chico_correlacionada.png>
 Package pdftex.def Info: graficos/grafico_comparacion_chico_correlacionada.png  used on input line 65.
@@ -1507,18 +1591,18 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[31
-pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
+[34
+pdfTeX warning (ext4): destination with the same identifier (name{figure.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.69 
      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.69 
       <./graficos/grafico_comparacion_chico_aleatoria.png> <./graficos/grafico_comparacion_grande_aleatoria.png>]
-<graficos/grafico_comparacion_grande_correlacionada.png, id=720, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_grande_correlacionada.png, id=766, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_grande_correlacionada.png Graphic file (type png)
 <use graficos/grafico_comparacion_grande_correlacionada.png>
 Package pdftex.def Info: graficos/grafico_comparacion_grande_correlacionada.png  used on input line 72.
@@ -1535,13 +1619,13 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[32
-pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
+[35
+pdfTeX warning (ext4): destination with the same identifier (name{figure.13}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.80 
      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.9}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{figure.14}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.80 
@@ -1558,8 +1642,8 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[33
-pdfTeX warning (ext4): destination with the same identifier (name{table.19}) has been already used, duplicate ignored
+[36
+pdfTeX warning (ext4): destination with the same identifier (name{table.18}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.99 
@@ -1576,13 +1660,13 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[34
-pdfTeX warning (ext4): destination with the same identifier (name{table.20}) has been already used, duplicate ignored
+[37
+pdfTeX warning (ext4): destination with the same identifier (name{table.19}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.142 
       
-pdfTeX warning (ext4): destination with the same identifier (name{table.21}) has been already used, duplicate ignored
+pdfTeX warning (ext4): destination with the same identifier (name{table.20}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.142 
@@ -1599,7 +1683,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[35] (./tex/concl_finales.tex)
+[38] (./tex/concl_finales.tex)
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 80.
@@ -1612,7 +1696,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[36] (./tex/uso_ia.tex)
+[39] (./tex/uso_ia.tex)
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 82.
@@ -1625,7 +1709,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[37] (./tex/referencias.tex)
+[40] (./tex/referencias.tex)
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 85.
@@ -1638,7 +1722,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller to compensate:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[38] 
+[41] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (./main.aux
 LaTeX Info: Redefining \. on input line 12.
@@ -1649,21 +1733,21 @@ LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: ED3A42C387F733B4C88ECB6E03C1055C;8157.
+(rerunfilecheck)             Checksum: 203245FC068C71D04578CCB229E64CE9;9051.
  ) 
 Here is how much of TeX's memory you used:
- 30610 strings out of 474222
- 565555 string characters out of 5748733
+ 30667 strings out of 474222
+ 567205 string characters out of 5748733
  2256975 words of memory out of 5000000
- 51983 multiletter control sequences out of 15000+600000
- 567487 words of font info for 72 fonts, out of 8000000 for 9000
+ 52029 multiletter control sequences out of 15000+600000
+ 567823 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  103i,16n,107p,903b,2257s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on main.pdf (38 pages, 3885775 bytes).
+Output written on main.pdf (41 pages, 4857968 bytes).
 PDF statistics:
- 920 PDF objects out of 1000 (max. 8388607)
- 761 compressed objects within 8 object streams
- 294 named destinations out of 1000 (max. 500000)
- 685 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 968 PDF objects out of 1000 (max. 8388607)
+ 796 compressed objects within 8 object streams
+ 305 named destinations out of 1000 (max. 500000)
+ 742 words of extra memory for PDF output out of 10000 (max. 10000000)
 

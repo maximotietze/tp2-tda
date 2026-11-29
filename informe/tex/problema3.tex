@@ -90,41 +90,76 @@ Se justifica el uso del azar en este algoritmo con los siguientes puntos:
 \end{enumerate}
 
 \subsection{Seguimiento}
+
 Se utiliza la instancia del seguimiento del Problema 1:
 \[
-Elementos = \{(4,7), (6,11), (2,6), (5,10)\} \quad W = 10
+\text{Elementos} = \{(4, 7), (6, 11), (2, 6), (5, 10)\} \qquad W = 10
 \]
-con $T = 4$ intentos y $k_{max} = 2$, y la semilla \texttt{random.seed(1)} para poder reproducir el ejemplo. Como en cada corrida los sorteos podrían dar otro resultado, esta es una de las ejecuciones posibles, elegida porque muestra todo el comportamiento del algoritmo.
+con $T = 4$ intentos y $k_{\max} = 2$, y la semilla \texttt{random.seed(1)} para poder reproducir el ejemplo. Como en cada corrida los sorteos podrían dar otro resultado, esta es una de las ejecuciones posibles, elegida porque muestra todo el comportamiento del algoritmo.
 
-\subsubsection*{Preparación} Ordenados por $\frac{v_i}{w_i}$: $(2,6)_{[0]},\ (5,10)_{[1]},\ (6,11)_{[2]},\ (4,7)_{[3]}$ (entre corchetes, la posición).
+\subsubsection{Preparación y puntos de partida}
+Se ordenan los elementos por $\frac{v_i}{w_i}$ y se calculan los dos puntos de partida: el Greedy puro (entran $(2, 6)$ y $(5, 10)$, beneficio $16$) y el mejor elemento solo ($(6, 11)$, beneficio $11$, que no supera a $16$).
 
-\subsubsection*{Puntos de partida} Greedy puro: entran $(2,6)$ y $(5,10)$, con peso $7$ y beneficio $16$. El mejor elemento solo es $(6,11)$ con beneficio $11$, que no supera a $16$. Entonces \texttt{mejor\_beneficio} $= 16$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/preparacion(P3).png}
+    \caption{Lista ordenada y puntos de partida.}
+    \label{fig:p3_puntos_partida}
+\end{figure}
 
-\subsubsection*{Intentos al azar}
-\begin{table}[H]
-\centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{|c|c|l|c|l|c|c|}
-\hline
-\textbf{Intento} & $k$ & \textbf{Base (posiciones)} & \textbf{Peso base} & \textbf{Completado} & \textbf{Benef.} & \textbf{Mejor} \\
-\hline
-1 & 1 & $\{0\} = \{(2,6)\}$ & 2 & agrega $(5,10)$ & 16 & 16 \\
-\hline
-2 & 2 & $\{0,1\} = \{(2,6),(5,10)\}$ & 7 & nada entra & 16 & 16 \\
-\hline
-3 & 2 & $\{3,2\} = \{(4,7),(6,11)\}$ & 10 & mochila llena & 18 & \textbf{18} \\
-\hline
-4 & 2 & $\{1,0\} = \{(5,10),(2,6)\}$ & 7 & nada entra & 16 & 18 \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\caption{Seguimiento de los intentos del algoritmo randomizado.}
-\end{table}
+Entonces $\texttt{mejor\_beneficio} = 16$.
 
-En el intento 3 el sorteo cayó en la base $\{(4,7),(6,11)\}$, que es la que el Greedy nunca elegiría solo. Si en algún intento saliera una base que no entra en la mochila (por ejemplo $\{(5,10),(6,11)\}$, de peso $11 > W$), el intento se descarta sin completarlo.
+\subsubsection{Intentos al azar}
+En cada intento se sortea el tamaño $k \in \{1, \dots, k_{\max}\}$ y una base de $k$ posiciones de la lista (en azul); luego se completa con Greedy (en celeste). Si el beneficio supera al mejor, se actualiza.
 
-\textbf{Resultado:} $\{(4,7),(6,11)\}$ con beneficio $18$, que es el óptimo. Con otra semilla podrían salir bases menos favorables y el resultado sería $16$ (el Greedy), pero nunca menos que eso.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/Intentos_azar(P3).png}
+    \caption{Los 4 intentos del seguimiento.}
+    \label{fig:p3_intentos}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Intento 1:} $k = 1$, $\text{base} = \{0\} = \{(2, 6)\}$. Greedy agrega $(5, 10)$ y llega a $16$, igual que el mejor.
+    \item \textbf{Intento 2:} $k = 2$, $\text{base} = \{0, 1\}$. Peso $7$ y no entra nada más: $16$.
+    \item \textbf{Intento 3:} $k = 2$, $\text{base} = \{3, 2\} = \{(4, 7), (6, 11)\}$. La mochila queda llena (peso $10$) con beneficio $18$: nuevo mejor. Esta es la base que el Greedy nunca elegiría solo.
+    \item \textbf{Intento 4:} $k = 2$, $\text{base} = \{1, 0\}$. Otra vez $16$, que no supera al $18$ ya encontrado.
+\end{itemize}
+
+Si en algún intento el sorteo diera una base que no entra en la mochila, el intento se descarta sin completarlo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{graficos/descarte(P3).png}
+    \caption{Base sorteada que no entra: se descarta.}
+    \label{fig:p3_descarte}
+\end{figure}
+
+\subsubsection{Evolución del mejor beneficio}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{graficos/evolucion_beneficio(P3).png}
+    \caption{Valor de \texttt{mejor\_beneficio} después de cada paso.}
+    \label{fig:p3_evolucion}
+\end{figure}
+
+El mejor beneficio solo puede subir o mantenerse: nunca baja de $16$ (el Greedy), de modo que el algoritmo nunca es peor que Greedy.
+
+\textbf{Resultado:} $\{(4, 7), (6, 11)\}$ con beneficio $18$, que es el óptimo. Con otra semilla podrían salir bases menos favorables y el resultado sería $16$, pero nunca menos.
+
+\subsubsection{Qué pasa con una instancia más grande}
+Como el resultado depende del azar, en los experimentos cada instancia se ejecuta $10$ veces. Para la instancia correlacionada con $n = 20$ se obtuvo:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/instancia_grande(P3).png}
+    \caption{Resultados del randomizado vs.\ Greedy y óptimo (datos de \texttt{problema3.csv}).}
+    \label{fig:p3_instancia_grande}
+\end{figure}
+
+El Greedy queda lejos del óptimo ($2212$ contra $2300$), mientras que las $10$ ejecuciones del randomizado quedaron entre $2283$ y $2298$ (promedio $2290{,}3$): muy cerca del óptimo y con poca variación.
+
 
 \subsection{Análisis de complejidad}
 Sean $n$ la cantidad de elementos, $T$ la cantidad de intentos y $k_{max}$ el tamaño máximo de la base (una constante).

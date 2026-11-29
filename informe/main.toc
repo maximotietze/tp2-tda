@@ -37,16 +37,20 @@
 \contentsline {subsubsection}{\numberline {6.2.2}Estructuras de Datos}{24}{subsubsection.6.2.2}%
 \contentsline {subsection}{\numberline {6.3}Uso del azar}{24}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Seguimiento}{25}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Análisis de complejidad}{25}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}Set de datos}{26}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Comparación con Greedy y Programación Dinámica}{26}{subsection.6.7}%
-\contentsline {subsection}{\numberline {6.8}Tiempos de ejecución}{28}{subsection.6.8}%
-\contentsline {subsection}{\numberline {6.9}Conclusiones del problema}{28}{subsection.6.9}%
-\contentsline {section}{\numberline {7}Problema 4 - Conclusiones}{29}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Tiempos de ejecución}{29}{subsection.7.1}%
-\contentsline {subsubsection}{\numberline {7.1.1}Análisis de los tiempos}{32}{subsubsection.7.1.1}%
-\contentsline {subsection}{\numberline {7.2}Calidad de las soluciones y cotas}{33}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Conclusiones}{34}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Conclusiones Finales}{36}{section.8}%
-\contentsline {section}{\numberline {9}Uso de IA}{37}{section.9}%
-\contentsline {section}{\numberline {10}Referencias}{38}{section.10}%
+\contentsline {subsubsection}{\numberline {6.4.1}Preparación y puntos de partida}{25}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}Intentos al azar}{26}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}Evolución del mejor beneficio}{27}{subsubsection.6.4.3}%
+\contentsline {subsubsection}{\numberline {6.4.4}Qué pasa con una instancia más grande}{27}{subsubsection.6.4.4}%
+\contentsline {subsection}{\numberline {6.5}Análisis de complejidad}{28}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Set de datos}{28}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Comparación con Greedy y Programación Dinámica}{28}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Tiempos de ejecución}{30}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}Conclusiones del problema}{31}{subsection.6.9}%
+\contentsline {section}{\numberline {7}Problema 4 - Conclusiones}{32}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Tiempos de ejecución}{32}{subsection.7.1}%
+\contentsline {subsubsection}{\numberline {7.1.1}Análisis de los tiempos}{35}{subsubsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.2}Calidad de las soluciones y cotas}{36}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Conclusiones}{37}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Conclusiones Finales}{39}{section.8}%
+\contentsline {section}{\numberline {9}Uso de IA}{40}{section.9}%
+\contentsline {section}{\numberline {10}Referencias}{41}{section.10}%
