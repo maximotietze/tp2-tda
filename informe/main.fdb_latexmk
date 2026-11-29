@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795976251.71081 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795976254.1559 0
+["pdflatex"] 1795977475.32197 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795977477.86997 0
   "/etc/texmf/web2c/texmf.cnf" 1793882194.26563 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/tietze/Escritorio/tp2-tda/informe/main.tex" 1795972082.99375 1708 2bdebeb81f4dcecb88e89cdcf14a2900 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -236,11 +236,11 @@
   "graficos/grafico_randomizado.png" 1795972082.96875 116948 08a2b29b1ec3ce776522f95bac72e84a ""
   "graficos/grafico_sahni.png" 1795972082.97075 71653 f86a4d81dd392b04fd5e97f2c8a256cb ""
   "logo.pdf" 1795972082.99375 57468 0e0849447e7d931990de082cf2710674 ""
-  "main.atfi" 1795976254.00907 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
-  "main.aux" 1795976254.00607 17642 8104bb7f669ee03a6a31ac09e78099d3 "pdflatex"
-  "main.out" 1795976254.00907 8189 579bd9dbe69045257d2f54697ef49c81 "pdflatex"
+  "main.atfi" 1795977477.65059 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
+  "main.aux" 1795977477.64759 17642 8104bb7f669ee03a6a31ac09e78099d3 "pdflatex"
+  "main.out" 1795977477.65059 8189 579bd9dbe69045257d2f54697ef49c81 "pdflatex"
   "main.tex" 1795972082.99375 1708 2bdebeb81f4dcecb88e89cdcf14a2900 ""
-  "main.toc" 1795976254.00907 4369 0ac96b95c0faaa50ea44a621d9c56a3c "pdflatex"
+  "main.toc" 1795977477.65059 4369 0ac96b95c0faaa50ea44a621d9c56a3c "pdflatex"
   "tex/concl_finales.tex" 1795972082.99475 3047 e4344096da05d7ce6541c69071b8adbd ""
   "tex/ejecucion.tex" 1795972082.99475 2833 43e733b11d391dde999845f6a0551ee0 ""
   "tex/introduccion.tex" 1795972082.99475 5685 16c1a236a4c7cd90527d82b593f3b3f2 ""
@@ -254,7 +254,7 @@
   "tex/tabla_p1_valores_aleatoria.tex" 1795972082.99675 815 bfb0cf0438693a72da47b254d4ffb6d1 ""
   "tex/tabla_p1_valores_correlacionada.tex" 1795972082.99775 815 04473d265ae813b3795b8085f5eb134b ""
   "tex/tabla_p2_desvios.tex" 1795972082.99775 867 a539314c154e5d7384debbe5e543e396 ""
-  "tex/tabla_p2_tiempos.tex" 1795972082.99775 918 301709e0dd793e92e3cf5204e475ee4c ""
+  "tex/tabla_p2_tiempos.tex" 1795977477.87359 939 8710a98bd7d233829a7949830bf40f6f ""
   "tex/tabla_p3_tiempos.tex" 1795972082.99775 1201 04225531148802a1a35f5e004572b1c3 ""
   "tex/tabla_p3_valores.tex" 1795972082.99775 1457 fe553b698fd2472fc085f0032e7bf91d ""
   "tex/tabla_p4_calidad_aleatoria.tex" 1795972082.99875 1383 98db02193c8cb10f9f86b7e65cdbcee9 ""
