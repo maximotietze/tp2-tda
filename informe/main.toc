@@ -48,5 +48,5 @@
 \contentsline {subsection}{\numberline {7.2}Calidad de las soluciones y cotas}{33}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}Conclusiones}{34}{subsection.7.3}%
 \contentsline {section}{\numberline {8}Conclusiones Finales}{36}{section.8}%
-\contentsline {section}{\numberline {9}Uso de herramientas de IA}{37}{section.9}%
+\contentsline {section}{\numberline {9}Uso de IA}{37}{section.9}%
 \contentsline {section}{\numberline {10}Referencias}{38}{section.10}%

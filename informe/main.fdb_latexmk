@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795983981.07242 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795983988.75809 0
+["pdflatex"] 1795984418.45835 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795984426.20916 0
   "/etc/texmf/web2c/texmf.cnf" 1793882194.26563 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/tietze/Escritorio/tp2-tda/informe/main.tex" 1795980939.489 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -243,14 +243,14 @@
   "graficos/paso_4(P1).png" 1795983680.81344 592796 f75b8ec7c98f5b1bd0aee4477942a274 ""
   "graficos/paso_5(P1).png" 1795983692.61933 327057 a30c259f8b202e8cce7a554a644cec54 ""
   "logo.pdf" 1795972082.99375 57468 0e0849447e7d931990de082cf2710674 ""
-  "main.atfi" 1795983988.52733 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
-  "main.aux" 1795983988.52433 17543 cfdd3f05ab06b5d90e904ad1f5aed617 "pdflatex"
-  "main.out" 1795983988.52733 8243 9783f9e30aee1c470090f10d295ce56c "pdflatex"
+  "main.atfi" 1795984425.97759 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
+  "main.aux" 1795984425.97559 17527 8a4cf16cc56aa9c6863699b801637c9e "pdflatex"
+  "main.out" 1795984425.97759 8157 ed3a42c387f733b4c88ecb6e03c1055c "pdflatex"
   "main.tex" 1795980939.489 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
-  "main.toc" 1795983988.52733 4450 64b177e97bd9877cf7bc31fe6eebc965 "pdflatex"
+  "main.toc" 1795984425.97759 4434 ab0fe43d5cfa702190bcc7fc377c9f7b "pdflatex"
   "tex/concl_finales.tex" 1795972082.99475 3047 e4344096da05d7ce6541c69071b8adbd ""
-  "tex/introduccion.tex" 1795972082.99475 5685 16c1a236a4c7cd90527d82b593f3b3f2 ""
-  "tex/problema1.tex" 1795983972.98649 17719 3a7b2531f2f5b3b109e0dfea44ae7d75 ""
+  "tex/introduccion.tex" 1795984418.19375 4897 26faf396e08416785cc5dd75e9b8306c ""
+  "tex/problema1.tex" 1795984259.18034 17716 cc9a1ece19626a6a26b70645a50d45f4 ""
   "tex/problema2.tex" 1795980257.81719 14967 dfcc862b437d452a8952b5c3d094378d ""
   "tex/problema3.tex" 1795981806.75148 14537 6dd77d4c837a4645f20b02a908929322 ""
   "tex/problema4.tex" 1795982236.22477 11746 c641cbab30c116e7b9acc6f8501d9802 ""
@@ -269,7 +269,7 @@
   "tex/tabla_p4_tiempos_aleatoria2.tex" 1795972082.99875 993 3a3f951882c12a9fb4e0052d75a8f1b6 ""
   "tex/tabla_p4_tiempos_correlacionada1.tex" 1795972082.99875 955 5b299424282ca41a692b82b01e970d2d ""
   "tex/tabla_p4_tiempos_correlacionada2.tex" 1795972082.99875 1003 468a7689cb504559b4acb4c25e75ff7d ""
-  "tex/uso_ia.tex" 1795972082.99875 386 841992b5b65bd39d33dc136bd517ac15 ""
+  "tex/uso_ia.tex" 1795984395.02525 489 e957e4f0cb4ea3a803cd2f2c92749637 ""
   (generated)
   "main.atfi"
   "main.aux"
