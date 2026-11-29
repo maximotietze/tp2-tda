@@ -72,7 +72,7 @@ Es decir: para llegar al beneficio $V$ con los primeros $i$ elementos, o no se u
 \begin{itemize}
     \item \textbf{Lista \texttt{validos}:} tuplas \texttt{(peso, beneficio)} de los elementos que entran solos en la mochila.
     \item \textbf{Lista \texttt{escalados}:} beneficio reescalado $\tilde{v}_i$ (un entero) de cada elemento, en la misma posición que en \texttt{validos}.
-    \item \textbf{Matriz \texttt{OPT}} de $(n+1) \times (\tilde{S}+1)$, con $\tilde{S} = \sum \tilde{v}_i$: guarda el peso mínimo para cada beneficio escalado exacto. El valor \texttt{inf} indica que ese beneficio no puede alcanzarse. Es la misma estructura que la PD alternativa del TP1, pero con los beneficios ya reducidos.
+    \item \textbf{Matriz \texttt{OPT}} de $(n+1) \times (\tilde{S}+1)$, con $\tilde{S} = \sum \tilde{v}_i$: guarda el peso mínimo para cada beneficio escalado exacto. El valor \texttt{inf} indica que ese beneficio no puede alcanzarse.
     \item \textbf{Lista \texttt{solucion}:} elementos seleccionados, que se arma al reconstruir desde la matriz.
 \end{itemize}
 
@@ -200,7 +200,7 @@ quedando $\varepsilon$ como el factor de desvío de la solución obtenida respec
 Se utilizaron instancias aleatorias y correlacionadas (\hyperref[sec:datos]{Sección \ref*{sec:datos}}) con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200\}$ y $\varepsilon \in \{1,\ 0{,}5,\ 0{,}25,\ 0{,}1\}$, es decir, diez instancias, cada una resuelta con los cuatro valores de $\varepsilon$ (40 ejecuciones en total). No se pasó de $n=200$ porque la matriz \texttt{OPT} crece como $n^3/\varepsilon$: con $n=200$ y $\varepsilon=0{,}1$ ya tiene decenas de millones de celdas y el programa tarda más de 10 segundos.
 
 \subsection{Resultados}
-Para evaluar la calidad de las aproximaciones, se comparó la solución obtenida por el esquema para distintos valores de $\varepsilon$ contra el valor óptimo exacto (calculado mediante la programación dinámica tradicional del TP1). El Cuadro 10 resume el desvío porcentual máximo y promedio observado para cada tipo de instancia, contrastándolo con la cota teórica garantizada por el algoritmo.
+Para evaluar la calidad de las aproximaciones, se comparó la solución obtenida por el esquema para distintos valores de $\varepsilon$ contra el valor óptimo exacto. El Cuadro 10 resume el desvío porcentual máximo y promedio observado para cada tipo de instancia, contrastándolo con la cota teórica garantizada por el algoritmo.
 
 
 \input{tex/tabla_p2_desvios}

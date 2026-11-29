@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795979866.5997 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795979869.0339 0
+["pdflatex"] 1795980258.36502 "/home/tietze/Escritorio/tp2-tda/informe/main.tex" "main.pdf" "main" 1795980260.88646 0
   "/etc/texmf/web2c/texmf.cnf" 1793882194.26563 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/tietze/Escritorio/tp2-tda/informe/main.tex" 1795972082.99375 1708 2bdebeb81f4dcecb88e89cdcf14a2900 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -236,16 +236,16 @@
   "graficos/grafico_randomizado.png" 1795972082.96875 116948 08a2b29b1ec3ce776522f95bac72e84a ""
   "graficos/grafico_sahni.png" 1795972082.97075 71653 f86a4d81dd392b04fd5e97f2c8a256cb ""
   "logo.pdf" 1795972082.99375 57468 0e0849447e7d931990de082cf2710674 ""
-  "main.atfi" 1795979868.88772 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
-  "main.aux" 1795979868.88472 17642 8104bb7f669ee03a6a31ac09e78099d3 "pdflatex"
-  "main.out" 1795979868.88772 8189 579bd9dbe69045257d2f54697ef49c81 "pdflatex"
+  "main.atfi" 1795980260.64911 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
+  "main.aux" 1795980260.64611 17642 8104bb7f669ee03a6a31ac09e78099d3 "pdflatex"
+  "main.out" 1795980260.64911 8189 579bd9dbe69045257d2f54697ef49c81 "pdflatex"
   "main.tex" 1795972082.99375 1708 2bdebeb81f4dcecb88e89cdcf14a2900 ""
-  "main.toc" 1795979868.88772 4369 0ac96b95c0faaa50ea44a621d9c56a3c "pdflatex"
+  "main.toc" 1795980260.64911 4369 0ac96b95c0faaa50ea44a621d9c56a3c "pdflatex"
   "tex/concl_finales.tex" 1795972082.99475 3047 e4344096da05d7ce6541c69071b8adbd ""
   "tex/ejecucion.tex" 1795972082.99475 2833 43e733b11d391dde999845f6a0551ee0 ""
   "tex/introduccion.tex" 1795972082.99475 5685 16c1a236a4c7cd90527d82b593f3b3f2 ""
   "tex/problema1.tex" 1795972082.99575 16137 215b10294993d70fe0f86601a7ce93e4 ""
-  "tex/problema2.tex" 1795979866.12374 15127 84bcf79f9acb28b16d4cf0bd6498ceb5 ""
+  "tex/problema2.tex" 1795980257.81719 14967 dfcc862b437d452a8952b5c3d094378d ""
   "tex/problema3.tex" 1795972082.99675 14730 65516351dde9d222951a1f3f22eb4104 ""
   "tex/problema4.tex" 1795972082.99675 11854 b68bb448905a61baa85a88473b51c3d1 ""
   "tex/referencias.tex" 1795972082.99675 686 f162cc3f48d0a1f3342a4371f72350b4 ""
