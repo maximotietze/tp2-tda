@@ -83,87 +83,70 @@ Elementos = \{(5,40),\,(4,35),\,(6,50),\,(3,18)\} \quad W = 10
 \]
 La solución óptima es $\{(4,35),(6,50)\}$ con beneficio $85$.
 
-\subsubsection*{Paso 1: cálculo de $b$ y reescalado} Todos los elementos entran solos ($n=4$) y $v_{max} = 50$, por lo que
+\subsubsection*{Paso 1: cálculo de $b$ y reescalado} 
+Todos los elementos entran solos ($n=4$) y $v_{max}=50$, por lo que
 \[
 b = \frac{\varepsilon}{2n}\,v_{max} = \frac{1}{8}\cdot 50 = 6{,}25
 \]
+Cada beneficio se mide en ``franjas'' de ancho $b$ y se redondea para arriba a la cantidad de franjas que ocupa:
 
-\begin{table}[H]
+\begin{figure}[H]
 \centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-\textbf{Elemento} & \textbf{Peso} & \textbf{Beneficio $v_i$} & $v_i / b$ & \textbf{Escalado $\tilde{v}_i$} \\
-\hline
-1 & 5 & 40 & 6,40 & 7 \\
-\hline
-2 & 4 & 35 & 5,60 & 6 \\
-\hline
-3 & 6 & 50 & 8,00 & 8 \\
-\hline
-4 & 3 & 18 & 2,88 & 3 \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\caption{Reescalado de los beneficios del seguimiento.}
-\end{table}
+\includegraphics[width=\textwidth]{graficos/paso_1(P2).png}
+\end{figure}
 
-Los beneficios pasan de valer hasta $50$ a valer hasta $8$ y $\tilde{S} = 7+6+8+3 = 24$, por lo que la matriz \texttt{OPT} tiene $5 \times 25$ celdas.
+Los beneficios pasan de valer hasta $50$ a valer hasta $8$ y $\tilde{S} = 7+6+8+3 = 24$, por lo que la matriz \texttt{OPT} tiene $5 \times 25$ celdas (filas $i=0..4$, columnas $V=0..24$).
 
-\subsubsection*{Paso 2: llenado de \texttt{OPT}} Se muestran solo las celdas con valor finito, con el formato \texttt{V: peso mínimo}:
+\subsubsection*{Paso 2: llenado de la matriz \texttt{OPT}} La celda $OPT[i][V]$ guarda el \textbf{peso mínimo} necesario para lograr exactamente un beneficio escalado $V$ usando los primeros $i$ elementos. Las celdas grises (con $\infty$) son los valores de $V$ que no se pueden formar.
 
-\begin{table}[H]
+\paragraph{Fila 0 (caso base).} Sin elementos, lo único posible es $V=0$ con peso $0$.
+\begin{figure}[H]
 \centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{|c|l|p{9cm}|}
-\hline
-$i$ & \textbf{Elemento agregado} & \textbf{Celdas finitas de OPT[$i$]} \\
-\hline
-0 & -- & 0:0 \\
-\hline
-1 & $(5,40)$, $\tilde{v}=7$ & 0:0, 7:5 \\
-\hline
-2 & $(4,35)$, $\tilde{v}=6$ & 0:0, 6:4, 7:5, 13:9 \\
-\hline
-3 & $(6,50)$, $\tilde{v}=8$ & 0:0, 6:4, 7:5, 8:6, 13:9, 14:10, 15:11, 21:15 \\
-\hline
-4 & $(3,18)$, $\tilde{v}=3$ & 0:0, 3:3, 6:4, 7:5, 8:6, 9:7, 10:8, 11:9, 13:9, 14:10, 15:11, 16:12, 17:13, 18:14, 21:15, 24:18 \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\caption{Filas de la matriz \texttt{OPT} durante el seguimiento.}
-\end{table}
+\includegraphics[width=\textwidth]{graficos/paso_2_0(P2).png}
+\end{figure}
 
-Por ejemplo, la celda $13{:}9$ de la fila 2 sale de $OPT[1][13-6] + 4 = OPT[1][7] + 4 = 5 + 4 = 9$ (se usan los elementos 1 y 2). La celda $14{:}10$ de la fila 3 sale de $OPT[2][14-8] + 6 = OPT[2][6] + 6 = 4 + 6 = 10$ (elementos 2 y 3).
-
-\subsubsection*{Paso 3: elección de $V$} Se busca el mayor $V$ de la fila 4 con $OPT[4][V] \le 10$. Para $V=14$ el peso mínimo es $10 \le W$, pero para $V=15$ es $11 > W$ y lo mismo para los $V$ mayores. Entonces \texttt{mejor\_V} $= 14$.
-
-\subsubsection*{Paso 4: reconstrucción} Se recorre desde $i = 4$ con $V = 14$:
-
-\begin{table}[H]
+\paragraph{Fila 1: se agrega $(5,40)$, $\tilde{v}=7$.} Se copia la fila anterior y, tomando el elemento, aparece $V=7$ con peso $5$.
+\begin{figure}[H]
 \centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{|c|l|l|c|}
-\hline
-$i$ & \textbf{Comparación} & \textbf{Decisión} & $V$ queda \\
-\hline
-4 & $OPT[4][14]=10 = OPT[3][14]=10$ & no se toma & 14 \\
-\hline
-3 & $OPT[3][14]=10 \ne OPT[2][14]=\infty$ & se toma $(6,50)$ & $14-8=6$ \\
-\hline
-2 & $OPT[2][6]=4 \ne OPT[1][6]=\infty$ & se toma $(4,35)$ & $6-6=0$ \\
-\hline
-1 & $OPT[1][0]=0 = OPT[0][0]=0$ & no se toma & 0 \\
-\hline
-\end{tabular}
-\end{adjustbox}
-\caption{Reconstrucción de la solución.}
-\end{table}
+\includegraphics[width=\textwidth]{graficos/paso_2_1(P2).png}
+\end{figure}
+
+\paragraph{Fila 2: se agrega $(4,35)$, $\tilde{v}=6$.} Aparecen $V=6$ con peso $4$ (el elemento solo) y $V=13$ con peso $9$: sale de $OPT[1][13-6]+4 = OPT[1][7]+4 = 5+4 = 9$ (la flecha), o sea los elementos 1 y 2 juntos.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_2_2(P2).png}
+\end{figure}
+
+\paragraph{Fila 3: se agrega $(6,50)$, $\tilde{v}=8$.} Aparecen $V=8$ (peso $6$), $V=14$ (peso $10$, a partir de $OPT[2][6]+6=4+6$), $V=15$ (peso $11$) y $V=21$ (peso $15$).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_2_3(P2).png}
+\end{figure}
+
+\paragraph{Fila 4: se agrega $(3,18)$, $\tilde{v}=3$.} Se combina con todas las celdas finitas de la fila 3, y la fila final queda con $16$ celdas finitas.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_2_4(P2).png}
+\end{figure}
+
+\subsubsection*{Paso 3: elección de $V$} Se busca el mayor $V$ de la fila 4 cuyo peso mínimo entre en la mochila ($\le W = 10$):
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_3(P2).png}
+\end{figure}
+
+Para $V=14$ el peso mínimo es $10 \le W$, pero para $V=15$ ya es $11 > W$, y lo mismo para todos los $V$ mayores. Entonces \texttt{mejor\_V} $= 14$.
+
+\subsubsection*{Paso 4: reconstrucción} Se recorre la matriz desde $i=4$ con $V=14$ hacia arriba. En cada fila se compara $OPT[i][V]$ con $OPT[i-1][V]$: si son iguales el elemento $i$ no hizo falta (no se toma); si son distintos, se toma y $V$ se reduce en $\tilde{v}_i$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{graficos/paso_4(P2).png}
+\end{figure}
+
+Los elementos tomados son $(6,50)$ y $(4,35)$.
 
 \textbf{Resultado:} $\{(4,35),(6,50)\}$, con peso $10$ y beneficio real $35+50 = \boxed{85}$, que coincide con el óptimo. Notar que el algoritmo optimizó con los beneficios redondeados (el valor escalado de la solución es $14 \cdot 6{,}25 = 87{,}5$) pero se informa el beneficio real.
+
 
 \subsection{Análisis de complejidad}
 Sea $\tilde{v}_{max} = \ceil*{v_{max}/b} = \ceil*{2n/\varepsilon}$ el mayor beneficio escalado. Entonces $\tilde{S} = \sum_i \tilde{v}_i \le n \cdot \tilde{v}_{max} = O(n^2/\varepsilon)$.
