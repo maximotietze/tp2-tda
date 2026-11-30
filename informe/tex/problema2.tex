@@ -97,7 +97,7 @@ Cada beneficio se mide en ``franjas'' de ancho $b$ y se redondea para arriba a l
 
 Los beneficios pasan de valer hasta $50$ a valer hasta $8$ y $\tilde{S} = 7+6+8+3 = 24$, por lo que la matriz \texttt{OPT} tiene $5 \times 25$ celdas (filas $i=0..4$, columnas $V=0..24$).
 
-\subsubsection*{Paso 2: llenado de la matriz \texttt{OPT}} La celda $OPT[i][V]$ guarda el \textbf{peso mínimo} necesario para lograr exactamente un beneficio escalado $V$ usando los primeros $i$ elementos. Las celdas grises (con $\infty$) son los valores de $V$ que no se pueden formar.
+\subsubsection*{Paso 2: llenado de la matriz \texttt{OPT}} La celda $OPT[i][V]$ guarda el \textbf{peso mínimo} necesario para lograr exactamente un beneficio escalado $V$ usando los primeros $i$ elementos. Las celdas con $\infty$ son los valores de $V$ que no se pueden formar.
 
 \subsubsection*{Fila 0 (caso base).} Sin elementos, lo único posible es $V=0$ con peso $0$.
 \begin{figure}[H]
