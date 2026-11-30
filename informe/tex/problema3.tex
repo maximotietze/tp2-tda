@@ -177,10 +177,10 @@ En particular, con $T = 5n$ intentos (la elección usada en las pruebas) el tiem
 
 \textbf{Espacio:} se almacenan la lista ordenada y las soluciones ($O(n)$) y la base, de a lo sumo $k_{max}$ posiciones. El espacio total es $\boxed{O(n)}$, sin importar la cantidad de intentos, porque en cada intento solo se conserva la mejor solución.
 
-En comparación, la PD tradicional tiene tiempo y espacio $O(nW)$, y para $W=50n$ eso significa $O(n^2)$ de tiempo con una constante mayor y, sobre todo, $O(n^2)$ de memoria (la matriz completa): en las pruebas con $n=1000$ la PD llegó a ocupar alrededor de $1{,}4$ GB.
+En comparación, la tabla de PD tradicional tiene tiempo y espacio $O(nW)$, y para $W=50n$ eso significa $O(n^2)$ de tiempo con una constante mayor y, sobre todo, $O(n^2)$ de memoria (la matriz completa).
 
 \subsection{Set de datos}
-Se utilizaron las instancias aleatorias y correlacionadas de la \hyperref[sec:datos]{Sección \ref*{sec:datos}} con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200,\allowbreak 500,\allowbreak 1000\}$, $T = 5n$ y $k_{max}=3$. Cada instancia se ejecutó 10 veces con el algoritmo randomizado; el Greedy y la PD son deterministas y se ejecutaron una vez.
+Se utilizaron las instancias aleatorias y correlacionadas de la \hyperref[sec:datos]{Sección \ref*{sec:datos}} con $n \in \{10,\allowbreak 20,\allowbreak 50,\allowbreak 100,\allowbreak 200,\allowbreak 500,\allowbreak 1000\}$, $T = 5n$ y $k_{max}=3$. Cada instancia se ejecutó 10 veces con el algoritmo randomizado; el Greedy y la tabla de PD son deterministas y se ejecutaron una vez.
 
 \subsection{Comparación con Greedy y Programación Dinámica}
 Se compara con el \textbf{Greedy con elemento crítico} y la \textbf{Programación Dinámica tradicional}, tanto en el resultado como en el tiempo.
@@ -210,12 +210,12 @@ El tiempo del randomizado se ajusta bien a la curva $c\cdot n^2$ con $c \approx 
 Respecto de los otros dos algoritmos (Figura~\ref{fig:tiempos-rand}, derecha):
 \begin{itemize}
     \item El \textbf{Greedy} es el más rápido por varios órdenes de magnitud: $O(n\log n)$ y solo $0{,}19$ ms para $n=1000$. Es unas $1500$ veces más rápido que el randomizado, que a cambio mejora la calidad en las instancias difíciles.
-    \item La \textbf{PD} es la más lenta: para $n=1000$ tarda $5{,}1$ s frente a $0{,}27$ s del randomizado ($\approx 19$ veces más). La distancia entre ambas crece con $n$ (para $n=10$ es de $4$ veces) y, además, la PD depende de $W$ y de una matriz de memoria $O(nW)$, algo que el randomizado no necesita. Esa velocidad extra se paga con el óptimo no garantizado.
+    \item La \textbf{PD} es la más lenta: para $n=1000$ tarda $5{,}1$ s frente a $0{,}27$ s del randomizado ($\approx 19$ veces más). La distancia entre ambas crece con $n$ (para $n=10$ es de $4$ veces) y, además, la tabla de PD depende de $W$ y de una matriz de memoria $O(nW)$, algo que el randomizado no necesita. Esa velocidad extra se paga con el óptimo no garantizado.
 \end{itemize}
 
 \subsection{Conclusiones del problema}
 \begin{itemize}
-    \item El algoritmo randomizado es un \textbf{punto intermedio} entre Greedy y PD: casi tan bueno como la PD en las instancias probadas, a un costo $O(n^2)$ de tiempo y $O(n)$ de espacio, independiente de $W$.
+    \item El algoritmo randomizado es un \textbf{punto intermedio} entre Greedy y PD: casi tan bueno como la tabla de PD en las instancias probadas, a un costo $O(n^2)$ de tiempo y $O(n)$ de espacio, independiente de $W$.
     \item El azar aporta valor sobre todo en las instancias donde el Greedy falla (las correlacionadas). En las aleatorias grandes el Greedy ya es casi óptimo y hay poco para mejorar.
     \item La cantidad de intentos $T$ es un parámetro que permite elegir entre calidad y tiempo, y la probabilidad de no encontrar una buena base decrece exponencialmente con $T$.
 \end{itemize}
