@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 22:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 22:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -906,7 +906,7 @@ Package translations Info: loading dictionary `translations-basic-dictionary' fo
 LaTeX Info: Redefining \. on input line 60.
 LaTeX Info: Redefining \% on input line 60.
 \c@lstlisting=\count395
-<logo.pdf, id=232, 186.2157pt x 186.2157pt>
+<logo.pdf, id=228, 186.2157pt x 186.2157pt>
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
 Package pdftex.def Info: logo.pdf  used on input line 61.
@@ -1021,12 +1021,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 [7]
 LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 112.
-<graficos/lista_ordenada(P1).png, id=461, 3267.20625pt x 503.8825pt>
+<graficos/lista_ordenada(P1).png, id=456, 3267.20625pt x 503.8825pt>
 File: graficos/lista_ordenada(P1).png Graphic file (type png)
 <use graficos/lista_ordenada(P1).png>
 Package pdftex.def Info: graficos/lista_ordenada(P1).png  used on input line 128.
 (pdftex.def)             Requested size: 426.79135pt x 65.81456pt.
-<graficos/paso_1(P1).png, id=462, 6414.96625pt x 1040.88875pt>
+<graficos/paso_1(P1).png, id=457, 6414.96625pt x 1040.88875pt>
 File: graficos/paso_1(P1).png Graphic file (type png)
 <use graficos/paso_1(P1).png>
 Package pdftex.def Info: graficos/paso_1(P1).png  used on input line 136.
@@ -1044,12 +1044,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [8 <./graficos/lista_ordenada(P1).png>]
-<graficos/paso_2(P1).png, id=482, 7091.49374pt x 3301.33376pt>
+<graficos/paso_2(P1).png, id=477, 7091.49374pt x 3301.33376pt>
 File: graficos/paso_2(P1).png Graphic file (type png)
 <use graficos/paso_2(P1).png>
 Package pdftex.def Info: graficos/paso_2(P1).png  used on input line 144.
 (pdftex.def)             Requested size: 426.79135pt x 198.67596pt.
-<graficos/paso_3(P1).png, id=483, 7090.49pt x 2633.84pt>
+<graficos/paso_3(P1).png, id=478, 7090.49pt x 2633.84pt>
 File: graficos/paso_3(P1).png Graphic file (type png)
 <use graficos/paso_3(P1).png>
 Package pdftex.def Info: graficos/paso_3(P1).png  used on input line 157.
@@ -1067,17 +1067,17 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [9 <./graficos/paso_1(P1).png> <./graficos/paso_2(P1).png>]
-<graficos/paso_4(P1).png, id=490, 7064.3925pt x 1827.82875pt>
+<graficos/paso_4(P1).png, id=485, 7064.3925pt x 1827.82875pt>
 File: graficos/paso_4(P1).png Graphic file (type png)
 <use graficos/paso_4(P1).png>
 Package pdftex.def Info: graficos/paso_4(P1).png  used on input line 165.
 (pdftex.def)             Requested size: 426.79135pt x 110.41803pt.
-<graficos/paso_5(P1).png, id=491, 7061.38126pt x 1037.8775pt>
+<graficos/paso_5(P1).png, id=486, 7061.38126pt x 1037.8775pt>
 File: graficos/paso_5(P1).png Graphic file (type png)
 <use graficos/paso_5(P1).png>
 Package pdftex.def Info: graficos/paso_5(P1).png  used on input line 173.
 (pdftex.def)             Requested size: 426.79135pt x 62.72922pt.
-<graficos/arbol_completo(P1).png, id=492, 7904.53125pt x 3216.015pt>
+<graficos/arbol_completo(P1).png, id=487, 7904.53125pt x 3216.015pt>
 File: graficos/arbol_completo(P1).png Graphic file (type png)
 <use graficos/arbol_completo(P1).png>
 Package pdftex.def Info: graficos/arbol_completo(P1).png  used on input line 181.
@@ -1095,12 +1095,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [10 <./graficos/paso_3(P1).png> <./graficos/paso_4(P1).png> <./graficos/paso_5(P1).png>]
-<graficos/cota_de_relajacion(P1).png, id=500, 3849.38126pt x 879.285pt>
+<graficos/cota_de_relajacion(P1).png, id=495, 3849.38126pt x 879.285pt>
 File: graficos/cota_de_relajacion(P1).png Graphic file (type png)
 <use graficos/cota_de_relajacion(P1).png>
 Package pdftex.def Info: graficos/cota_de_relajacion(P1).png  used on input line 197.
 (pdftex.def)             Requested size: 426.79135pt x 97.4864pt.
-<graficos/cota_martello_toth.png, id=501, 4508.845pt x 2317.65875pt>
+<graficos/cota_martello_toth.png, id=496, 4508.845pt x 2317.65875pt>
 File: graficos/cota_martello_toth.png Graphic file (type png)
 <use graficos/cota_martello_toth.png>
 Package pdftex.def Info: graficos/cota_martello_toth.png  used on input line 208.
@@ -1136,7 +1136,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has
                                                   \__shipout_drop_firstpage_...
 l.232 \end{enumerate}
                       <./graficos/cota_martello_toth.png>] (./tex/tabla_p1_tiempos.tex)
-<graficos/grafico_sahni.png, id=518, 794.97pt x 289.08pt>
+<graficos/grafico_sahni.png, id=513, 794.97pt x 289.08pt>
 File: graficos/grafico_sahni.png Graphic file (type png)
 <use graficos/grafico_sahni.png>
 Package pdftex.def Info: graficos/grafico_sahni.png  used on input line 258.
@@ -1218,7 +1218,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [16]
-<graficos/paso_1(P2).png, id=563, 5640.07124pt x 2467.2175pt>
+<graficos/paso_1(P2).png, id=558, 5640.07124pt x 2467.2175pt>
 File: graficos/paso_1(P2).png Graphic file (type png)
 <use graficos/paso_1(P2).png>
 Package pdftex.def Info: graficos/paso_1(P2).png  used on input line 95.
@@ -1236,17 +1236,17 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [17]
-<graficos/paso_2_0(P2).png, id=593, 1094.0875pt x 222.8325pt>
+<graficos/paso_2_0(P2).png, id=588, 1094.0875pt x 222.8325pt>
 File: graficos/paso_2_0(P2).png Graphic file (type png)
 <use graficos/paso_2_0(P2).png>
 Package pdftex.def Info: graficos/paso_2_0(P2).png  used on input line 105.
 (pdftex.def)             Requested size: 426.79135pt x 86.92471pt.
-<graficos/paso_2_1(P2).png, id=594, 649.67719pt x 133.24782pt>
+<graficos/paso_2_1(P2).png, id=589, 649.67719pt x 133.24782pt>
 File: graficos/paso_2_1(P2).png Graphic file (type png)
 <use graficos/paso_2_1(P2).png>
 Package pdftex.def Info: graficos/paso_2_1(P2).png  used on input line 111.
 (pdftex.def)             Requested size: 426.79135pt x 87.53514pt.
-<graficos/paso_2_2(P2).png, id=595, 1094.0875pt x 222.8325pt>
+<graficos/paso_2_2(P2).png, id=590, 1094.0875pt x 222.8325pt>
 File: graficos/paso_2_2(P2).png Graphic file (type png)
 <use graficos/paso_2_2(P2).png>
 Package pdftex.def Info: graficos/paso_2_2(P2).png  used on input line 117.
@@ -1264,22 +1264,22 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [18 <./graficos/paso_1(P2).png> <./graficos/paso_2_0(P2).png (PNG copy)> <./graficos/paso_2_1(P2).png>]
-<graficos/paso_2_3(P2).png, id=602, 1094.0875pt x 222.8325pt>
+<graficos/paso_2_3(P2).png, id=597, 1094.0875pt x 222.8325pt>
 File: graficos/paso_2_3(P2).png Graphic file (type png)
 <use graficos/paso_2_3(P2).png>
 Package pdftex.def Info: graficos/paso_2_3(P2).png  used on input line 123.
 (pdftex.def)             Requested size: 426.79135pt x 86.92471pt.
-<graficos/paso_2_4(P2).png, id=603, 1094.0875pt x 222.8325pt>
+<graficos/paso_2_4(P2).png, id=598, 1094.0875pt x 222.8325pt>
 File: graficos/paso_2_4(P2).png Graphic file (type png)
 <use graficos/paso_2_4(P2).png>
 Package pdftex.def Info: graficos/paso_2_4(P2).png  used on input line 129.
 (pdftex.def)             Requested size: 426.79135pt x 86.92471pt.
-<graficos/paso_3(P2).png, id=604, 8079.18375pt x 642.4pt>
+<graficos/paso_3(P2).png, id=599, 8079.18375pt x 642.4pt>
 File: graficos/paso_3(P2).png Graphic file (type png)
 <use graficos/paso_3(P2).png>
 Package pdftex.def Info: graficos/paso_3(P2).png  used on input line 135.
 (pdftex.def)             Requested size: 426.79135pt x 33.93529pt.
-<graficos/paso_4(P2).png, id=605, 794.97pt x 402.1613pt>
+<graficos/paso_4(P2).png, id=600, 794.97pt x 402.1613pt>
 File: graficos/paso_4(P2).png Graphic file (type png)
 <use graficos/paso_4(P2).png>
 Package pdftex.def Info: graficos/paso_4(P2).png  used on input line 143.
@@ -1328,12 +1328,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has 
                                                   \__shipout_drop_firstpage_...
 l.195     \item A
                  l achicar $\varepsilon$ el desvío tiende a $0$, como lo in...] (./tex/tabla_p2_tiempos.tex)
-<graficos/grafico_aprox_epsilon.png, id=628, 794.97pt x 289.08pt>
+<graficos/grafico_aprox_epsilon.png, id=623, 794.97pt x 289.08pt>
 File: graficos/grafico_aprox_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_epsilon.png>
 Package pdftex.def Info: graficos/grafico_aprox_epsilon.png  used on input line 203.
 (pdftex.def)             Requested size: 426.79135pt x 155.20102pt.
-<graficos/grafico_aprox_inv_epsilon.png, id=629, 433.62pt x 289.08pt>
+<graficos/grafico_aprox_inv_epsilon.png, id=624, 433.62pt x 289.08pt>
 File: graficos/grafico_aprox_inv_epsilon.png Graphic file (type png)
 <use graficos/grafico_aprox_inv_epsilon.png>
 Package pdftex.def Info: graficos/grafico_aprox_inv_epsilon.png  used on input line 210.
@@ -1408,12 +1408,12 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
 [25]
-<graficos/preparacion(P3).png, id=698, 4776.84625pt x 2742.245pt>
+<graficos/preparacion(P3).png, id=693, 4776.84625pt x 2742.245pt>
 File: graficos/preparacion(P3).png Graphic file (type png)
 <use graficos/preparacion(P3).png>
 Package pdftex.def Info: graficos/preparacion(P3).png  used on input line 105.
 (pdftex.def)             Requested size: 426.79135pt x 244.99214pt.
-<graficos/Intentos_azar(P3).png, id=699, 4927.40875pt x 3642.60875pt>
+<graficos/Intentos_azar(P3).png, id=694, 4927.40875pt x 3642.60875pt>
 File: graficos/Intentos_azar(P3).png Graphic file (type png)
 <use graficos/Intentos_azar(P3).png>
 Package pdftex.def Info: graficos/Intentos_azar(P3).png  used on input line 117.
@@ -1436,7 +1436,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has
                                                   \__shipout_drop_firstpage_...
 l.120 \end{figure}
                    <./graficos/preparacion(P3).png>]
-<graficos/descarte(P3).png, id=708, 3140.73375pt x 1047.915pt>
+<graficos/descarte(P3).png, id=703, 3140.73375pt x 1047.915pt>
 File: graficos/descarte(P3).png Graphic file (type png)
 <use graficos/descarte(P3).png>
 Package pdftex.def Info: graficos/descarte(P3).png  used on input line 133.
@@ -1459,12 +1459,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has
                                                   \__shipout_drop_firstpage_...
 l.137 
        <./graficos/Intentos_azar(P3).png>]
-<graficos/evolucion_beneficio(P3).png, id=715, 4957.52126pt x 1198.4775pt>
+<graficos/evolucion_beneficio(P3).png, id=710, 4957.52126pt x 1198.4775pt>
 File: graficos/evolucion_beneficio(P3).png Graphic file (type png)
 <use graficos/evolucion_beneficio(P3).png>
 Package pdftex.def Info: graficos/evolucion_beneficio(P3).png  used on input line 142.
 (pdftex.def)             Requested size: 384.1096pt x 92.84447pt.
-<graficos/instancia_grande(P3).png, id=716, 6472.18pt x 997.7275pt>
+<graficos/instancia_grande(P3).png, id=711, 6472.18pt x 997.7275pt>
 File: graficos/instancia_grande(P3).png Graphic file (type png)
 <use graficos/instancia_grande(P3).png>
 Package pdftex.def Info: graficos/instancia_grande(P3).png  used on input line 156.
@@ -1528,7 +1528,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has 
                                                   \__shipout_drop_firstpage_...
 l.199 
       ]
-<graficos/grafico_randomizado.png, id=741, 794.97pt x 289.08pt>
+<graficos/grafico_randomizado.png, id=736, 794.97pt x 289.08pt>
 File: graficos/grafico_randomizado.png Graphic file (type png)
 <use graficos/grafico_randomizado.png>
 Package pdftex.def Info: graficos/grafico_randomizado.png  used on input line 202.
@@ -1620,17 +1620,17 @@ pdfTeX warning (ext4): destination with the same identifier (name{table.14}) has
                                                   \__shipout_drop_firstpage_...
 l.47 \end{itemize}
                   ]
-<graficos/grafico_comparacion_chico_aleatoria.png, id=774, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_chico_aleatoria.png, id=769, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_chico_aleatoria.png Graphic file (type png)
 <use graficos/grafico_comparacion_chico_aleatoria.png>
 Package pdftex.def Info: graficos/grafico_comparacion_chico_aleatoria.png  used on input line 51.
 (pdftex.def)             Requested size: 362.77525pt x 233.21672pt.
-<graficos/grafico_comparacion_grande_aleatoria.png, id=775, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_grande_aleatoria.png, id=770, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_grande_aleatoria.png Graphic file (type png)
 <use graficos/grafico_comparacion_grande_aleatoria.png>
 Package pdftex.def Info: graficos/grafico_comparacion_grande_aleatoria.png  used on input line 58.
 (pdftex.def)             Requested size: 362.77525pt x 233.21672pt.
-<graficos/grafico_comparacion_chico_correlacionada.png, id=776, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_chico_correlacionada.png, id=771, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_chico_correlacionada.png Graphic file (type png)
 <use graficos/grafico_comparacion_chico_correlacionada.png>
 Package pdftex.def Info: graficos/grafico_comparacion_chico_correlacionada.png  used on input line 65.
@@ -1658,7 +1658,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) ha
                                                   \__shipout_drop_firstpage_...
 l.69 
       <./graficos/grafico_comparacion_chico_aleatoria.png> <./graficos/grafico_comparacion_grande_aleatoria.png>]
-<graficos/grafico_comparacion_grande_correlacionada.png, id=784, 505.89pt x 325.215pt>
+<graficos/grafico_comparacion_grande_correlacionada.png, id=779, 505.89pt x 325.215pt>
 File: graficos/grafico_comparacion_grande_correlacionada.png Graphic file (type png)
 <use graficos/grafico_comparacion_grande_correlacionada.png>
 Package pdftex.def Info: graficos/grafico_comparacion_grande_correlacionada.png  used on input line 72.
@@ -1755,7 +1755,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 [40] (./tex/uso_ia.tex)
 File: logo.pdf Graphic file (type pdf)
 <use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 82.
+Package pdftex.def Info: logo.pdf  used on input line 83.
 (pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
 
 
@@ -1765,20 +1765,7 @@ Package fancyhdr Warning: \headheight is too small (27.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
 
-[41] (./tex/referencias.tex)
-File: logo.pdf Graphic file (type pdf)
-<use logo.pdf>
-Package pdftex.def Info: logo.pdf  used on input line 85.
-(pdftex.def)             Requested size: 42.6781pt x 42.67912pt.
-
-
-Package fancyhdr Warning: \headheight is too small (27.0pt): 
-(fancyhdr)                Make it at least 46.27916pt, for example:
-(fancyhdr)                \setlength{\headheight}{46.27916pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-19.27916pt}.
-
-[42] 
+[41] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux
 LaTeX Info: Redefining \. on input line 12.
@@ -1789,21 +1776,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 8DFE84FDF682BE147860DB1F50CBD7EB;9255.
+(rerunfilecheck)             Checksum: 42915B65C7457691A4426BF52F02007E;9155.
  ) 
 Here is how much of TeX's memory you used:
- 30997 strings out of 467533
- 574281 string characters out of 5422137
- 1561405 words of memory out of 5000000
- 59017 multiletter control sequences out of 15000+600000
+ 30985 strings out of 467533
+ 574056 string characters out of 5422137
+ 1561401 words of memory out of 5000000
+ 59010 multiletter control sequences out of 15000+600000
  637475 words of font info for 78 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  103i,16n,118p,909b,2273s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on main.pdf (42 pages, 5602140 bytes).
+Output written on main.pdf (41 pages, 5593478 bytes).
 PDF statistics:
- 987 PDF objects out of 1000 (max. 8388607)
- 801 compressed objects within 9 object streams
- 304 named destinations out of 1000 (max. 500000)
- 790 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 977 PDF objects out of 1000 (max. 8388607)
+ 793 compressed objects within 8 object streams
+ 302 named destinations out of 1000 (max. 500000)
+ 782 words of extra memory for PDF output out of 10000 (max. 10000000)
 

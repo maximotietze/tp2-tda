@@ -772,14 +772,6 @@ INPUT tex/uso_ia.tex
 INPUT ./logo.pdf
 INPUT ./logo.pdf
 INPUT ./logo.pdf
-INPUT ./tex/referencias.tex
-INPUT ./tex/referencias.tex
-INPUT ./tex/referencias.tex
-INPUT ./tex/referencias.tex
-INPUT tex/referencias.tex
-INPUT ./logo.pdf
-INPUT ./logo.pdf
-INPUT ./logo.pdf
 INPUT main.aux
 INPUT ./main.out
 INPUT ./main.out
