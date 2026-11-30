@@ -99,31 +99,31 @@ Los beneficios pasan de valer hasta $50$ a valer hasta $8$ y $\tilde{S} = 7+6+8+
 
 \subsubsection*{Paso 2: llenado de la matriz \texttt{OPT}} La celda $OPT[i][V]$ guarda el \textbf{peso mínimo} necesario para lograr exactamente un beneficio escalado $V$ usando los primeros $i$ elementos. Las celdas grises (con $\infty$) son los valores de $V$ que no se pueden formar.
 
-\paragraph{Fila 0 (caso base).} Sin elementos, lo único posible es $V=0$ con peso $0$.
+\subsubsection*{Fila 0 (caso base).} Sin elementos, lo único posible es $V=0$ con peso $0$.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graficos/paso_2_0(P2).png}
 \end{figure}
 
-\paragraph{Fila 1: se agrega $(5,40)$, $\tilde{v}=7$.} Se copia la fila anterior y, tomando el elemento, aparece $V=7$ con peso $5$.
+\subsubsection*{Fila 1: se agrega $(5,40)$, $\tilde{v}=7$.} Se copia la fila anterior y, tomando el elemento, aparece $V=7$ con peso $5$.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graficos/paso_2_1(P2).png}
 \end{figure}
 
-\paragraph{Fila 2: se agrega $(4,35)$, $\tilde{v}=6$.} Aparecen $V=6$ con peso $4$ (el elemento solo) y $V=13$ con peso $9$: sale de $OPT[1][13-6]+4 = OPT[1][7]+4 = 5+4 = 9$ (la flecha), o sea los elementos 1 y 2 juntos.
+\subsubsection*{Fila 2: se agrega $(4,35)$, $\tilde{v}=6$.} Aparecen $V=6$ con peso $4$ (el elemento solo) y $V=13$ con peso $9$: sale de $OPT[1][13-6]+4 = OPT[1][7]+4 = 5+4 = 9$ (la flecha), o sea los elementos 1 y 2 juntos.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graficos/paso_2_2(P2).png}
 \end{figure}
 
-\paragraph{Fila 3: se agrega $(6,50)$, $\tilde{v}=8$.} Aparecen $V=8$ (peso $6$), $V=14$ (peso $10$, a partir de $OPT[2][6]+6=4+6$), $V=15$ (peso $11$) y $V=21$ (peso $15$).
+\subsubsection*{Fila 3: se agrega $(6,50)$, $\tilde{v}=8$.} Aparecen $V=8$ (peso $6$), $V=14$ (peso $10$, a partir de $OPT[2][6]+6=4+6$), $V=15$ (peso $11$) y $V=21$ (peso $15$).
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graficos/paso_2_3(P2).png}
 \end{figure}
 
-\paragraph{Fila 4: se agrega $(3,18)$, $\tilde{v}=3$.} Se combina con todas las celdas finitas de la fila 3, y la fila final queda con $16$ celdas finitas.
+\subsubsection*{Fila 4: se agrega $(3,18)$, $\tilde{v}=3$.} Se combina con todas las celdas finitas de la fila 3, y la fila final queda con $16$ celdas finitas.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{graficos/paso_2_4(P2).png}

@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795998608.01336 "/home/luisana/Desktop/TDA/TP2/tp2-tda/informe/main.tex" "main.pdf" "main" 1795998623.33107 0
+["pdflatex"] 1795999846.72498 "/home/luisana/Desktop/TDA/TP2/tp2-tda/informe/main.tex" "main.pdf" "main" 1795999861.99804 0
   "/etc/texmf/web2c/texmf.cnf" 1795981562.96481 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/luisana/Desktop/TDA/TP2/tp2-tda/informe/main.tex" 1795982978.82202 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -253,15 +253,15 @@
   "graficos/paso_5(P1).png" 1795996728.8192 327057 a30c259f8b202e8cce7a554a644cec54 ""
   "graficos/preparacion(P3).png" 1795996728.8242 613606 7964398b3c4cc1f65d61e6ff7f1a932b ""
   "logo.pdf" 1795929390.53359 57468 0e0849447e7d931990de082cf2710674 ""
-  "main.atfi" 1795998623.14544 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
-  "main.aux" 1795998623.14118 19615 96e4ccba05a4e95e6a13be0802c5b657 "pdflatex"
-  "main.out" 1795998623.14418 10167 c1ddc0b1b210210c990a377897c6c90b "pdflatex"
+  "main.atfi" 1795999861.80197 23 33e109ecf84d2ac55814cb2442ea01dc "pdflatex"
+  "main.aux" 1795999861.79797 18992 5f4459918f595757920efaaa624a234c "pdflatex"
+  "main.out" 1795999861.80197 9255 8dfe84fdf682be147860db1f50cbd7eb "pdflatex"
   "main.tex" 1795982978.82202 1677 132aaa9e5ae5cdef98489d99d2aee08e ""
-  "main.toc" 1795998623.14544 5415 bab8042dcc05d55ebd6a2ffdd3b7b605 "pdflatex"
+  "main.toc" 1795999861.80197 4960 c5c9089efdd86c20c9e01c59fd31bea2 "pdflatex"
   "tex/concl_finales.tex" 1795929809.61152 3047 e4344096da05d7ce6541c69071b8adbd ""
   "tex/introduccion.tex" 1795996728.87262 4897 26faf396e08416785cc5dd75e9b8306c ""
-  "tex/problema1.tex" 1795996728.87283 17716 cc9a1ece19626a6a26b70645a50d45f4 ""
-  "tex/problema2.tex" 1795998598.97268 15257 81ba9f73d464b79de0f7eac31364d32e ""
+  "tex/problema1.tex" 1795999826.77001 17715 9e8a119f90af9115187ebc8ac4a7d84f ""
+  "tex/problema2.tex" 1795999819.2929 15282 9505c03fefc679d5e94518ddd287d3b5 ""
   "tex/problema3.tex" 1795996728.873 16125 1fd2d43b02163e418279b60a48bc4e29 ""
   "tex/problema4.tex" 1795982978.8225 11746 c641cbab30c116e7b9acc6f8501d9802 ""
   "tex/referencias.tex" 1795929809.62352 686 f162cc3f48d0a1f3342a4371f72350b4 ""
