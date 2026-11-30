@@ -25,8 +25,6 @@ Los elementos son tuplas `(peso, beneficio)`, igual que en el TP1.
 - `datos/`: sets de datos. Formato: primera linea la capacidad, despues `peso,beneficio` por linea.
   - `aleatoriaN.txt`: pesos 1-200, beneficios 1-1000, capacidad `N*50`.
   - `correlacionadaN.txt`: pesos 1-200, beneficio = peso + 100, capacidad `N*50` (instancias dificiles para greedy).
-- `informe/`: fuentes LaTeX del informe (`main.tex`) y `generar_graficos_y_tablas.py`, que arma los gráficos y las tablas a partir de `resultados/`.
-  `informe_overleaf.zip` tiene todo lo necesario para compilarlo en Overleaf.
 - `resultados/`: salida de cada problema (`.csv` con los datos y `_salida.txt` con lo que se imprimio por pantalla).
 
 ## Parametros
